@@ -22,7 +22,7 @@ Set the **Project SDK to Java 21**. Under **Settings → Build, Execution, Deplo
 4. Find the result in:
 
    ```text
-   build/libs/fantasy-feudalism-administration-0.11.2.jar
+   build/libs/fantasy-feudalism-administration-0.12.0.jar
    ```
 
 5. Stop your separate server, replace its previous FFA JAR, and restart. Rebuilding alone does not update an already running server.
@@ -68,3 +68,13 @@ policyTest --stacktrace --console=plain
 ```
 
 Copy the full relevant console output, including the first exception before Gradle's final failure summary. A path to `java.exe` is normally just the process used, not proof that the JDK is broken. For a server failure, include the FFA loaded version and the first cause in its log.
+
+## Focus only on mannequin tracking
+
+To run the native mannequin tracking checks without the other FFA gameplay fixtures:
+
+```sh
+./gradlew runGameTestServer -PtestFocus=mannequin
+```
+
+On Windows, use `gradlew.bat` instead. This selects the mannequin target/rotation/settings fixture; it does not select the full core regression fixture. A normal `runGameTestServer` still runs the existing full fixture. Neither development fixture is registered during a normal server launch.

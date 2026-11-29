@@ -93,6 +93,49 @@ final class MannequinCommands {
                                   say(c, "Mannequin rotation updated.");
                                 }))));
     tree.then(
+        literal("follow")
+            .then(
+                display()
+                    .then(
+                        argument("enabled", BoolArgumentType.bool())
+                            .executes(
+                                c ->
+                                    run(
+                                        c,
+                                        () -> {
+                                          boolean enabled = BoolArgumentType.getBool(c, "enabled");
+                                          app()
+                                              .mannequins
+                                              .edit(text(c, "display"), m -> m.follow = enabled);
+                                          say(
+                                              c,
+                                              enabled
+                                                  ? "Player tracking enabled."
+                                                  : "Player tracking disabled.");
+                                        })))));
+    tree.then(
+        literal("radius")
+            .then(
+                display()
+                    .then(
+                        argument("blocks", DoubleArgumentType.doubleArg(1, 32))
+                            .suggests(
+                                (c, b) ->
+                                    SharedSuggestionProvider.suggest(
+                                        List.of("4", "8", "16", "32"), b))
+                            .executes(
+                                c ->
+                                    run(
+                                        c,
+                                        () -> {
+                                          double radius = DoubleArgumentType.getDouble(c, "blocks");
+                                          app()
+                                              .mannequins
+                                              .edit(
+                                                  text(c, "display"), m -> m.followRadius = radius);
+                                          say(c, "Tracking range updated.");
+                                        })))));
+    tree.then(
         literal("skin")
             .then(
                 display()
@@ -222,7 +265,18 @@ final class MannequinCommands {
                                 c,
                                 () -> {
                                   var m = app().mannequins.get(text(c, "display"));
-                                  say(c, m.id + " | " + m.accountName + " | " + m.point.describe());
+                                  say(
+                                      c,
+                                      m.id
+                                          + " | "
+                                          + m.accountName
+                                          + " | "
+                                          + m.point.describe()
+                                          + " | Tracking: "
+                                          + (m.follow ? "on" : "off")
+                                          + " ("
+                                          + m.followRadius
+                                          + " blocks)");
                                 }))));
     var node = tree.build();
     root.then(node);

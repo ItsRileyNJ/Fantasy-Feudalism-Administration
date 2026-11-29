@@ -1,5 +1,5 @@
 plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.148' }
-version = '0.11.2'
+version = '0.12.0'
 group = 'dev.fantasyfeudalism'
 base { archivesName = 'fantasy-feudalism-administration' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -8,7 +8,7 @@ neoForge {
     parchment { minecraftVersion = '1.21.1'; mappingsVersion = '2024.11.17' }
     runs {
         server { server(); programArgument '--nogui' }
-        gameTestServer { type = 'gameTestServer'; systemProperty 'neoforge.enabledGameTestNamespaces', 'ffa'; systemProperty 'ffa.tests', 'true' }
+        gameTestServer { type = 'gameTestServer'; systemProperty 'neoforge.enabledGameTestNamespaces', 'ffa'; systemProperty 'ffa.tests', 'true'; if (providers.gradleProperty('testFocus').isPresent()) systemProperty 'ffa.tests.focus', providers.gradleProperty('testFocus').get() }
     }
     mods { ffa { sourceSet(sourceSets.main) } }
 }

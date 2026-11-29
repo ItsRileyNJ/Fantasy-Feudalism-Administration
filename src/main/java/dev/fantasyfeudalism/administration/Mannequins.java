@@ -19,10 +19,12 @@ import net.minecraft.network.chat.*;
 import net.minecraft.network.protocol.game.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.*;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.*;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -30,7 +32,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.ChunkWatchEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-/** Static vanilla player/text packets. Never add a player or entity to the server world. */
+/** Anchored vanilla player/text packets. Never add a player or entity to the server world. */
 public final class Mannequins implements AutoCloseable {
   static final List<EquipmentSlot> SLOTS =
       List.of(
@@ -270,6 +272,7 @@ public final class Mannequins implements AutoCloseable {
   }
 
   private record Visual(
+      String id,
       Body body,
       Display.TextDisplay label,
       PlayerTeam team,
@@ -332,7 +335,7 @@ public final class Mannequins implements AutoCloseable {
         }
       equipment.add(Pair.of(slot, stack));
     }
-    return new Visual(body, label, team, m.point, equipment);
+    return new Visual(m.id, body, label, team, m.point, equipment);
   }
 
   private static ClientboundAddEntityPacket spawn(Entity entity) {
@@ -422,10 +425,111 @@ public final class Mannequins implements AutoCloseable {
     visuals.keySet().removeIf(id -> !app.storage.state().mannequins.containsKey(id));
   }
 
+  private static byte angle(float degrees) {
+    return (byte) Mth.floor(degrees * 256f / 360f);
+  }
+
+  private static boolean visible(Visual visual, ServerPlayer player) {
+    var level = player.serverLevel();
+    // Never let a visual display's look query load terrain. Check the small ray rectangle first.
+    int minX = Mth.floor(Math.min(visual.body.getX(), player.getX()) - 1) >> 4;
+    int maxX = Mth.floor(Math.max(visual.body.getX(), player.getX()) + 1) >> 4;
+    int minZ = Mth.floor(Math.min(visual.body.getZ(), player.getZ()) - 1) >> 4;
+    int maxZ = Mth.floor(Math.max(visual.body.getZ(), player.getZ()) + 1) >> 4;
+    for (int x = minX; x <= maxX; x++)
+      for (int z = minZ; z <= maxZ; z++) if (!level.hasChunk(x, z)) return false;
+    return level
+            .clip(
+                new ClipContext(
+                    visual.body.getEyePosition(),
+                    player.getEyePosition(),
+                    ClipContext.Block.COLLIDER,
+                    ClipContext.Fluid.NONE,
+                    visual.body))
+            .getType()
+        == HitResult.Type.MISS;
+  }
+
+  /** Animate watched displays only; pose changes never edit saved state or spawn real players. */
+  void updateLooks() {
+    if (closed) return;
+    Map<Visual, List<ServerPlayer>> observers = new IdentityHashMap<>();
+    for (var entry : viewers.entrySet()) {
+      var player = app.server.getPlayerList().getPlayer(entry.getKey());
+      if (player != null)
+        for (var visual : entry.getValue().values())
+          observers.computeIfAbsent(visual, v -> new ArrayList<>()).add(player);
+    }
+    if (observers.isEmpty()) return;
+    var candidates =
+        app.server.getPlayerList().getPlayers().stream()
+            .filter(
+                p ->
+                    !(p instanceof net.neoforged.neoforge.common.util.FakePlayer)
+                        && p.isAlive()
+                        && !p.isRemoved()
+                        && !p.isSpectator()
+                        && !p.isInvisible()
+                        && !Vanish.hidden(p.getUUID()))
+            .toList();
+    for (var entry : observers.entrySet()) {
+      var visual = entry.getKey();
+      // An edit/delete may have invalidated a display since the last viewer reconciliation.
+      if (visuals.get(visual.id) != visual) continue;
+      var model = app.storage.state().mannequins.get(visual.id);
+      if (model == null) continue;
+      ServerPlayer target =
+          model.follow
+              ? candidates.stream()
+                  .filter(
+                      p ->
+                          p.serverLevel() == visual.body.level()
+                              && p.distanceToSqr(visual.body)
+                                  <= model.followRadius * model.followRadius)
+                  .sorted(
+                      Comparator.<ServerPlayer>comparingDouble(p -> p.distanceToSqr(visual.body))
+                          .thenComparing(ServerPlayer::getUUID))
+                  .filter(p -> visible(visual, p))
+                  .findFirst()
+                  .orElse(null)
+              : null;
+      float desiredYaw = visual.point.yaw, desiredPitch = visual.point.pitch;
+      if (target != null) {
+        var delta = target.getEyePosition().subtract(visual.body.getEyePosition());
+        double horizontal = Math.hypot(delta.x, delta.z);
+        desiredYaw =
+            horizontal < 1.0E-6
+                ? visual.body.getYRot()
+                : (float) Math.toDegrees(Math.atan2(delta.z, delta.x)) - 90f;
+        desiredPitch =
+            Mth.clamp((float) -Math.toDegrees(Math.atan2(delta.y, horizontal)), -60f, 60f);
+      }
+      float oldYaw = visual.body.getYRot(), oldPitch = visual.body.getXRot();
+      float yaw = Mth.wrapDegrees(Mth.approachDegrees(oldYaw, desiredYaw, 18f));
+      float pitch = Mth.approach(oldPitch, desiredPitch, 9f);
+      visual.body.setYRot(yaw);
+      visual.body.setXRot(pitch);
+      visual.body.setYHeadRot(yaw);
+      visual.body.setYBodyRot(yaw);
+      boolean yawChanged = angle(yaw) != angle(oldYaw),
+          pitchChanged = angle(pitch) != angle(oldPitch);
+      if (!yawChanged && !pitchChanged) continue;
+      for (var observer : entry.getValue()) {
+        observer.connection.send(
+            new ClientboundMoveEntityPacket.Rot(
+                visual.body.getId(), angle(yaw), angle(pitch), visual.body.onGround()));
+        if (yawChanged)
+          observer.connection.send(new ClientboundRotateHeadPacket(visual.body, angle(yaw)));
+      }
+    }
+  }
+
   @SubscribeEvent
   public void tick(ServerTickEvent.Post event) {
-    if (!closed && app.server.getTickCount() % 10 == 0)
+    if (closed) return;
+    if (app.server.getTickCount() % 10 == 0)
       for (var player : app.server.getPlayerList().getPlayers()) refresh(player);
+    if (app.server.getTickCount() % 2 == 0) updateLooks();
   }
 
   public void reset(ServerPlayer player) {

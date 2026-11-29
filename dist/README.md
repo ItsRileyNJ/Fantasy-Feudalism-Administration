@@ -1,10 +1,10 @@
-# Development build 0.11.2
+# Development build 0.12.0
 
 For the server only: Minecraft 1.21.1, NeoForge 21.1.262, Java 21.
 
 Download the JAR using GitHub's Download raw file button, and place it in the server mods directory. See the root README for setup and docs/VALIDATION.md for the staging acceptance checklist. This is a development build.
 
-255 policy/persistence/rank/chat/parser checks and the headless regression suite passed with the supplied Mercenaries 1.20.4 and 1.20.5 alongside Easy NPC core/UI/bundle 7.20.0. Easy NPC 7.18.0 compatibility was also verified in 0.8.2. FTB Ranks 2101.1.5 was checked against its public source API; the exact binary was not supplied for runtime testing.
+260 policy/persistence/rank/chat/parser checks and the headless regression suite passed with the supplied Mercenaries 1.20.4 and 1.20.5 alongside Easy NPC core/UI/bundle 7.20.0. Easy NPC 7.18.0 compatibility was also verified in 0.8.2. FTB Ranks 2101.1.5 was checked against its public source API; the exact binary was not supplied for runtime testing.
 
 SHA-256 is listed in SHA256SUMS. Third-party mods are not bundled.
 
@@ -41,3 +41,5 @@ Includes administrator `/ffa tphere PLAYER`; this can bring a combat-tagged play
 0.11.1: administrator travelers automatically load existing chunks or generate missing destination chunks for FFA/vanilla TP, including cross-dimension commands. Saved blocks are preserved; bounds, hazards and collisions are still checked. Ordinary players and automation retain their restrictions, and RTP remains loaded-only. No config migration or manual force-load is needed. See the Staff Tools wiki guide.
 
 0.11.2: protects lit vanilla/soul lanterns from automatic storm shutoff during scheduled lantern ticks, with normal rescheduling and manual administrator switches preserved. Adds verified Additions 0.1.25 fuel/weather support alongside Items 0.1.7. Keep `lantern_burnout = false` in the effective protected region; relight already extinguished lanterns once. Replace the old server FFA JAR and restart. No new setting, FFA client installation, or fuel refill is needed.
+
+0.12.0: mannequins turn their heads/bodies toward nearby visible players while staying anchored. Following defaults on with an eight-block radius for existing/new displays. Use `/ffa mannequin follow DISPLAY true|false` and `/ffa mannequin radius DISPLAY BLOCKS` (1–32); the hologram alias also works. Hidden/invisible/spectator/dead players and blocked sightlines are ignored. Tracking/idle rotation uses native packets without a client mod, extra online players or chunk loading. See the mannequin wiki guide.

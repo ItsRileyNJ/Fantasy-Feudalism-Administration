@@ -4,7 +4,7 @@
 
 From **FFA 0.11.0**, administrators can place permanent, full-size player displays in spawn or another dimension to recognize founders, builders, winners, or other notable players. They use the selected account's skin, with optional copied equipment and a floating name/title. `/ffa hologram` is an alias for `/ffa mannequin`.
 
-FFA remains **server-only**. These displays use Minecraft's existing player, equipment, and text packets; no FFA client JAR, resource pack, or Easy NPC installation is needed for this feature. They are static visual displays, not NPCs with dialogue or trades.
+FFA remains **server-only**. These displays use Minecraft's existing player, equipment, and text packets; no FFA client JAR, resource pack, or Easy NPC installation is needed for this feature. They are anchored visual displays that can turn toward nearby players; they do not provide dialogue or trades.
 
 ## Example: recognize a founder
 
@@ -58,11 +58,27 @@ This removes the display's equipment only. Neither players nor administrators ca
 /ffa mannequin delete Founder
 ```
 
-`move` puts the display at your current feet position and copies your rotation, including when moving between dimensions. `face` copies your current look direction without moving the display. `skin` changes its account/skin snapshot while preserving its position, copied equipment, and explicit text overrides.
+`move` puts the display at your current feet position and copies your rotation, including when moving between dimensions. `face` copies your current look direction as the saved idle facing without moving the display. Disable following if you want that direction held while people are nearby. `skin` changes its account/skin snapshot while preserving its position, copied equipment, and explicit text overrides.
 
 Online players supply their current server-known skin immediately. For an offline account, FFA looks up the account/skin asynchronously; it may briefly say `Loading skin.` and needs access to Minecraft's profile services. If this fails, have the person join and try again. An online account without supplied texture data uses a vanilla default skin. Custom client-only skin changes are not necessarily known to the server.
 
 Skins are saved rather than refreshed on every visit or restart. After the person changes their skin, have them reconnect and run `skin` again, or request the offline account once the profile service has the new skin. A failed lookup keeps an existing display unchanged. Deleting a display also cancels its pending skin lookup; a late response cannot recreate it. Permission is checked again before completing an offline request.
+
+## Follow nearby players
+
+From **FFA 0.12.0**, new and existing mannequins automatically turn toward the nearest visible player within **8 blocks**, including head pitch toward the player's eye height. Their head and body rotate using vanilla packets; the client interpolates them with its normal body-following behavior. Their feet stay at the saved location, and the floating label stays anchored.
+
+```text
+/ffa mannequin follow Founder true
+/ffa mannequin radius Founder 8
+/ffa mannequin follow Founder false
+```
+
+`follow false` holds the saved idle direction. `follow true` enables tracking again. `radius` accepts a distance from **1 to 32 blocks**, including fractional values. Each mannequin saves its own toggle/range in the existing state file. `/ffa hologram` supports the same controls. These management commands remain hidden from nonadministrators.
+
+A player must be alive, visible, in the same dimension, inside the range and have an unobstructed block line of sight. Vanished administrators, invisible players and spectators do not attract the display. When no eligible player is close, its look returns toward the saved creation/`move`/`face` direction. Equal-distance choices use a stable UUID tie-break, and all observers see the same pose.
+
+Following changes rotations only: it does not move the mannequin, rewrite its saved location, reload a skin, change equipment or add a real server player. Rotation updates run every two server ticks for watched displays and are sent only when an encoded angle changes. Unwatched displays are not animated, and line-of-sight checks do not load/generate terrain. No FFA client mod or extra resource pack is needed.
 
 ## Name and title settings
 

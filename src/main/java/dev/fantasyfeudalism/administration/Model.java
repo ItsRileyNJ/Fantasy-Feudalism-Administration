@@ -246,6 +246,8 @@ public final class Model {
     public Point point;
     public String texture = "", signature = "";
     public boolean label = true;
+    public boolean follow = true;
+    public double followRadius = 8;
     public Map<String, String> text = new TreeMap<>();
     public Map<String, String> equipment = new TreeMap<>();
 
@@ -275,6 +277,9 @@ public final class Model {
           || signature.length() > 2048
           || text == null
           || equipment == null) throw new IllegalArgumentException("Invalid mannequin appearance.");
+      if (!Double.isFinite(followRadius) || followRadius < 1 || followRadius > 32)
+        throw new IllegalArgumentException(
+            "Mannequin follow radius must be between 1 and 32 blocks.");
       text.forEach(ChatStyles::validate);
       equipment.forEach(
           (slot, stack) -> {

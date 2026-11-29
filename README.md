@@ -4,11 +4,11 @@ A server-side NeoForge 21.1.262 mod for Minecraft 1.21.1 and Java 21. Players do
 
 **[Open the complete mod wiki](wiki/Home.md)** — installation, every command, configuration, regions, portals, shops, built-in ranks, chat styling, compatibility, recovery and IntelliJ guides.
 
-**Development release 0.11.2.** Read [validation and limits](docs/VALIDATION.md) before deployment. Use a copy of your server world for the first installation.
+**Development release 0.12.0.** Read [validation and limits](docs/VALIDATION.md) before deployment. Use a copy of your server world for the first installation.
 
 ## Installation
 
-1. Put the built `fantasy-feudalism-administration-0.11.2.jar` in the **server's** `mods` directory.
+1. Put the built `fantasy-feudalism-administration-0.12.0.jar` in the **server's** `mods` directory.
 2. Start the server. General settings are created in `config/ffa/server.toml`. World data is stored in `<world>/ffa/`.
 3. As an operator, stand at one corner of spawn and run `/ffa pos1`. Stand at the opposite corner and run `/ffa pos2`. Run `/ffa spawn create`.
 4. Stand at a safe arrival location with solid ground and run `/ffa spawn setpoint`.
@@ -80,3 +80,5 @@ Version 0.11.0 adds [persistent player mannequins/holograms](wiki/Mannequins-and
 Version 0.11.1 lets administrators load saved destination chunks and generate missing terrain during FFA and vanilla teleports, including cross-dimension `/execute ... run tp`. Collision, hazard and border checks remain active. Ordinary players keep the bounded saved-only queue; RTP searches remain limited to loaded terrain. See [administrator chunk loading](wiki/Staff-Tools.md#teleporting-to-unloaded-chunks).
 
 Version 0.11.2 adds a native scheduled-tick safeguard against protected lanterns being extinguished by storms, preserving future weather checks and manual switches. It also supports the renamed Fantasy Feudalism Additions 0.1.25 fuel/weather handlers while retaining Items 0.1.7 support. Keep `lantern_burnout = false`; see [setup and relighting](wiki/Flags-and-Interactions.md#keep-spawn-lanterns-lit).
+
+Version 0.12.0 lets [mannequins turn toward nearby visible players](wiki/Mannequins-and-Holograms.md#follow-nearby-players), with smooth native head/body rotation, an eight-block default range, per-display controls and a saved idle direction. Hidden/invisible/spectator/dead players and players behind walls are ignored. Displays stay anchored and remain server-only.

@@ -934,6 +934,35 @@ public final class PolicyTest {
     check(
         new Storage(dir).state().mannequins.get(m.id).text.get("title_underlined").equals("true"),
         "Mannequin style survives atomic state reload");
+    var legacy =
+        Storage.JSON.fromJson(
+            Storage.JSON
+                .toJson(m)
+                .replaceAll("(?m)^.*\"follow\".*\n", "")
+                .replaceAll("(?m)^.*\"followRadius\".*\n", ""),
+            Mannequin.class);
+    check(
+        legacy.follow && legacy.followRadius == 8,
+        "Existing mannequins enable eight-block following by default");
+    store.update(
+        s -> {
+          var value = s.mannequins.get(m.id);
+          value.follow = false;
+          value.followRadius = 16;
+        });
+    var follow = new Storage(dir).state().mannequins.get(m.id);
+    check(
+        !follow.follow && follow.followRadius == 16,
+        "Tracking toggle and radius survive storage reload");
+    var badRadius = store.copy().mannequins.get(m.id);
+    badRadius.followRadius = Double.NaN;
+    rejects(badRadius::validate, "Nonfinite tracking radius rejected");
+    badRadius = store.copy().mannequins.get(m.id);
+    badRadius.followRadius = 0;
+    rejects(badRadius::validate, "Zero tracking radius rejected");
+    badRadius = store.copy().mannequins.get(m.id);
+    badRadius.followRadius = 33;
+    rejects(badRadius::validate, "Excessive tracking radius rejected");
     var copied = store.copy().mannequins.get(m.id);
     copied.point.x = Double.NaN;
     rejects(copied::validate, "Nonfinite mannequin coordinates rejected");
