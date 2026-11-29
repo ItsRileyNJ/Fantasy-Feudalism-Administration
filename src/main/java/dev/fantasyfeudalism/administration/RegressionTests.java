@@ -224,6 +224,7 @@ public final class RegressionTests {
       ActionRegression.verify(h, p, app);
       StandRegression.verify(h, app);
       MannequinRegression.verify(h, app);
+      MannequinTrackingRegression.verify(h, app);
       WeatherRegression.verify(h, app);
       CommerceRegression.verify(h, p, app);
       SpawnRegression.verify(h, app);

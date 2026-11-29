@@ -2,7 +2,7 @@
 
 [Wiki home](Home.md) · [First setup](Getting-Started.md)
 
-This reference covers **0.11.2**. Commands are lowercase, under `/ffa`, and accept Tab completion. `<value>` means replace the placeholder; `[value]` means optional. Do not type the brackets. Most player arguments use online player names. Rank/chat management also accepts full lowercase offline UUIDs. Arbitrary selectors are not supported.
+This reference covers **0.12.0**. Commands are lowercase, under `/ffa`, and accept Tab completion. `<value>` means replace the placeholder; `[value]` means optional. Do not type the brackets. Most player arguments use online player names. Rank/chat management also accepts full lowercase offline UUIDs. Arbitrary selectors are not supported.
 
 Examples containing a message or a team center must quote strings with spaces. Administrative changes must validate and persist before they report success; responses are private to the initiating source.
 
@@ -299,6 +299,8 @@ Creation uses `/ffa pos1` and `/ffa pos2` in the same dimension. Upload mono Ogg
 /ffa mannequin delete <display>
 /ffa mannequin move <display>
 /ffa mannequin face <display>
+/ffa mannequin follow <display> <true|false>
+/ffa mannequin radius <display> <blocks>
 /ffa mannequin skin <display> <player>
 /ffa mannequin equipment <display> <player|clear>
 /ffa mannequin label <display> <true|false>
@@ -308,4 +310,4 @@ Creation uses `/ffa pos1` and `/ffa pos2` in the same dimension. Upload mono Ogg
 /ffa hologram <same actions and arguments>
 ```
 
-Full administrators only; both roots are hidden from ordinary players. Create/move/face use the executing player's location or look direction. Equipment copying needs an online source player and never moves real items. Text values containing spaces need quotes. See [all text properties, skin lookup behavior, and a founder example](Mannequins-and-Holograms.md).
+Full administrators only; both roots are hidden from ordinary players. Tracking defaults to on within 8 blocks, with a per-display radius of 1–32 blocks. Create/move/face use the executing player's location or look direction. Equipment copying needs an online source player and never moves real items. Text values containing spaces need quotes. See [all text properties, skin lookup behavior, and a founder example](Mannequins-and-Holograms.md).

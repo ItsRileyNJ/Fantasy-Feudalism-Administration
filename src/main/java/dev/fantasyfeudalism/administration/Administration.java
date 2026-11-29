@@ -63,7 +63,12 @@ public final class Administration {
     bus.addListener(this::packs);
     bus.addListener(
         (net.neoforged.neoforge.event.RegisterGameTestsEvent e) -> {
-          if (Boolean.getBoolean("ffa.tests")) e.register(RegressionTests.class);
+          if (!Boolean.getBoolean("ffa.tests")) return;
+          switch (System.getProperty("ffa.tests.focus", "all")) {
+            case "all" -> e.register(RegressionTests.class);
+            case "mannequin" -> e.register(MannequinTrackingRegression.class);
+            default -> throw new IllegalArgumentException("Unknown FFA test focus");
+          }
         });
     NeoForge.EVENT_BUS.addListener(this::start);
     NeoForge.EVENT_BUS.addListener(this::stop);
