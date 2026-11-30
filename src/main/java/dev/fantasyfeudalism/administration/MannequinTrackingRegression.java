@@ -53,6 +53,46 @@ public final class MannequinTrackingRegression {
     return Math.abs(Mth.wrapDegrees(first - second)) < 1.5;
   }
 
+  private static void colorSuggestions(GameTestHelper h, Administration app, ServerPlayer admin)
+      throws Exception {
+    for (String root : List.of("mannequin", "hologram")) {
+      for (String field : List.of("name_color", "title_color")) {
+        String input = "ffa " + root + " text Looker " + field + " ";
+        var suggestions = complete(app, admin.createCommandSourceStack(), input);
+        h.assertTrue(
+            new HashSet<>(suggestions).equals(ChatStyles.COLORS),
+            "All sixteen colors complete for " + root + " " + field);
+        var partial = complete(app, admin.createCommandSourceStack(), input + "dark_");
+        h.assertTrue(
+            new HashSet<>(partial)
+                .equals(
+                    ChatStyles.COLORS.stream()
+                        .filter(c -> c.startsWith("dark_"))
+                        .collect(java.util.stream.Collectors.toSet())),
+            "Color prefix filtering works for " + root);
+      }
+    }
+    cmd(app, admin, "ffa hologram text Looker name_color gold");
+    cmd(app, admin, "ffa mannequin text Looker title_color aqua");
+    var styled = app.mannequins.get("Looker");
+    h.assertTrue(
+        "gold".equals(styled.text.get("name_color"))
+            && "aqua".equals(styled.text.get("title_color")),
+        "Both aliases apply selected colors");
+    outgoing(admin);
+    admin.connection.handleCustomCommandSuggestions(
+        new ServerboundCommandSuggestionPacket(137, "/ffa hologram text Looker title_color "));
+    var reply = of(outgoing(admin), ClientboundCommandSuggestionsPacket.class).getFirst();
+    h.assertTrue(
+        reply.id() == 137
+            && new HashSet<>(
+                    reply.toSuggestions().getList().stream()
+                        .map(com.mojang.brigadier.suggestion.Suggestion::getText)
+                        .toList())
+                .equals(ChatStyles.COLORS),
+        "Real client Tab request receives the full hologram color palette");
+  }
+
   static void verify(GameTestHelper h, Administration app) throws Exception {
     var saved = app.storage.copy();
     var original = app.mannequins;
@@ -85,6 +125,8 @@ public final class MannequinTrackingRegression {
           new Model.Point(
               level.dimension().location().toString(), anchor.x, anchor.y, anchor.z, 0, 0);
       manager.create("Looker", point, admin.getGameProfile());
+      colorSuggestions(h, app, admin);
+
       for (var p : List.of(viewer, observer)) {
         p.setChunkTrackingView(ChunkTrackingView.of(new ChunkPos(BlockPos.containing(anchor)), 4));
         outgoing(p);

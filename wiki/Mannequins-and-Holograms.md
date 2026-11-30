@@ -104,6 +104,30 @@ Use `/ffa mannequin text DISPLAY PROPERTY VALUE` with:
 
 The name and title have independent styles. No formatting codes, JSON chat commands or clickable actions are parsed from this text. Display styling does not change real chat/rank names, and rank changes do not automatically restyle existing displays.
 
+## Color options
+
+Both `name_color` and `title_color` accept these 16 lowercase Minecraft color names:
+
+| Dark/neutral colors | Bright colors |
+| --- | --- |
+| `black` | `white` |
+| `dark_gray` | `gray` |
+| `dark_blue` | `blue` |
+| `dark_green` | `green` |
+| `dark_aqua` | `aqua` |
+| `dark_red` | `red` |
+| `dark_purple` | `light_purple` |
+| `gold` | `yellow` |
+
+For example:
+
+```text
+/ffa hologram text Founder name_color gold
+/ffa hologram text Founder title_color aqua
+```
+
+From **FFA 0.12.1**, type `/ffa hologram text Founder name_color ` (including the final space), then press **Tab** to see all colors. The same works for `title_color` and the `/ffa mannequin` alias. Typing a prefix such as `dark_` narrows the list. Text properties also appear as suggestions; bold, italic and underline properties suggest `true` and `false`. Colors use the names above, rather than hex values or formatting codes. Restart the server after replacing the JAR, and reconnect if your client still has the old command tree.
+
 ## Permissions, saving, and limits
 
 All mannequin/hologram management requires full administrator authority. Both command roots are hidden from nonadministrators, including players granted ordinary command permissions. Creation, movement and facing require an in-game administrator because they use that person's location/rotation. Console administrators can list, inspect, delete, change skins, copy an online player's equipment, and edit labels/text.

@@ -203,58 +203,49 @@ final class MannequinCommands {
                                               .edit(text(c, "display"), m -> m.label = visible);
                                           say(c, "Display label updated.");
                                         })))));
-    tree.then(
-        literal("text")
+    var styledDisplay =
+        display()
             .then(
-                display()
-                    .then(
-                        literal("reset")
-                            .executes(
-                                c ->
-                                    run(
-                                        c,
-                                        () -> {
-                                          app()
-                                              .mannequins
-                                              .edit(text(c, "display"), m -> m.text.clear());
-                                          say(c, "Display text reset.");
-                                        })))
-                    .then(
-                        argument("property", StringArgumentType.word())
-                            .suggests(
-                                (c, b) ->
-                                    SharedSuggestionProvider.suggest(ChatStyles.PROPERTIES, b))
-                            .then(
-                                argument("value", StringArgumentType.string())
-                                    .suggests(
-                                        (c, b) -> {
-                                          String key = text(c, "property");
-                                          return SharedSuggestionProvider.suggest(
-                                              key.endsWith("_color")
-                                                  ? ChatStyles.COLORS
-                                                  : key.endsWith("_bold")
-                                                          || key.endsWith("_italic")
-                                                          || key.endsWith("_underlined")
-                                                      ? List.of("true", "false")
-                                                      : List.<String>of(),
-                                              b);
-                                        })
-                                    .executes(
-                                        c ->
-                                            run(
-                                                c,
-                                                () -> {
-                                                  String key = text(c, "property"),
-                                                      value =
-                                                          ChatStyles.validate(
-                                                              key, text(c, "value"));
-                                                  app()
-                                                      .mannequins
-                                                      .edit(
-                                                          text(c, "display"),
-                                                          m -> m.text.put(key, value));
-                                                  say(c, "Display text updated.");
-                                                }))))));
+                literal("reset")
+                    .executes(
+                        c ->
+                            run(
+                                c,
+                                () -> {
+                                  app().mannequins.edit(text(c, "display"), m -> m.text.clear());
+                                  say(c, "Display text reset.");
+                                })));
+    for (String key : ChatStyles.PROPERTIES) {
+      // Capture the property: redirected aliases keep parsed arguments in a child context
+      // while Brigadier invokes completion providers with the outer context.
+      styledDisplay.then(
+          literal(key)
+              .then(
+                  argument("value", StringArgumentType.string())
+                      .suggests(
+                          (c, b) ->
+                              SharedSuggestionProvider.suggest(
+                                  key.endsWith("_color")
+                                      ? ChatStyles.COLORS
+                                      : key.endsWith("_bold")
+                                              || key.endsWith("_italic")
+                                              || key.endsWith("_underlined")
+                                          ? List.of("true", "false")
+                                          : List.<String>of(),
+                                  b))
+                      .executes(
+                          c ->
+                              run(
+                                  c,
+                                  () -> {
+                                    String value = ChatStyles.validate(key, text(c, "value"));
+                                    app()
+                                        .mannequins
+                                        .edit(text(c, "display"), m -> m.text.put(key, value));
+                                    say(c, "Display text updated.");
+                                  }))));
+    }
+    tree.then(literal("text").then(styledDisplay));
     tree.then(
         literal("info")
             .then(
