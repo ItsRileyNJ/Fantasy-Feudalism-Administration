@@ -29,7 +29,7 @@
 | `totems` | `false` | Totem of Undying activation. |
 | `fire` | `false` | Supported fire placement, ticking, burning and spreading. |
 | `weather` | `false` | Natural snow accumulation, water freezing, precipitation block callbacks (such as filling cauldrons), and naturally generated lightning. Visible rain/snow remains unchanged. |
-| `lantern_burnout` | `false` | Allow supported placed-lantern fuel use and storm extinguishing. False pauses verified fuel handlers and guards scheduled lantern weather ticks. Manual switches retain ordinary interaction permissions. |
+| `lantern_burnout` | `false` | Allow automatic fuel burnout and weather extinguishing for all supported lights. False pauses placed, carried and dropped lights handled by Items/Additions. The legacy flag name is retained. Manual controls retain ordinary interaction permissions. |
 | `mob_spawning` | `false` | Ordinary new mob spawning, with supported NPC/admin-origin exceptions. |
 | `hostile_spawning` | `false` | Hostile spawning; mob_spawning must also allow the spawn. |
 | `mob_griefing` | `false` | Supported mob-griefing behavior; not a universal mod-machine hook. |
@@ -158,11 +158,15 @@ All ten new flags default to false in protected areas, including when loading ol
 
 ## Keep spawn lanterns lit
 
-With **FFA 0.11.2**, placed vanilla lanterns in protected areas are guarded against scheduled rain/storm extinguishing. Fuel/weather adapters support **Fantasy Feudalism Items 0.1.7** and the renamed **Fantasy Feudalism Additions 0.1.25**, keeping their placed lantern fuel paused. Older FFA versions only patched the inspected Items 0.1.7 package. This applies automatically to existing spawn regions and the enabled spawn dimension, with `lantern_burnout = false`. Standalone protected regions also use that default. Children inherit their parent's rule.
+From **FFA 0.12.2**, `lantern_burnout` covers **all lights handled by the supported Items/Additions burnout systems**, rather than just placed lanterns. Keep using the same flag name; existing configurations need no conversion. The supported versions are **Fantasy Feudalism Items 0.1.7** and **Fantasy Feudalism Additions 0.1.25 / 0.1.26**.
 
-The fuel timer **pauses at the remaining amount**. It resumes normally when protection is removed or burnout is allowed. Nothing is refilled automatically. Administrators can still use the Items mod's normal lantern switches, and ordinary player interactions retain their existing region permissions. Already unlit or empty lanterns need refueling/relighting once through the Items controls.
+This includes standing/wall torches, lanterns and their soul variants, plus every compatible placed-light kind recognized by Additions 0.1.26: its lantern compatibility/tag list, Additional Lights torches, standing torches and fire pits. Protection also applies to carried and dropped light items managed by the mod's item-fuel handler. It does not add fuel/burnout to lights that do not already have it. Soul lights retain their existing behavior.
 
-To allow the Items mod's ordinary lantern fuel/weather behavior in a child such as a survival area:
+`false` pauses fuel consumption and automatic rain/storm/water extinguishing inside the protected region. The timer **pauses at the remaining amount**, including partial progress for carried lights. Leaving protection, removing the region or setting `true` resumes normal consumption; protected time is not charged afterward and fuel is never refilled. Placed lights use the light/base position; carried and dropped lights use the holder/item entity position. A pedestal's base determines its region even when its flame is a separate block above it.
+
+Existing spawn regions, standalone regions and the enabled spawn dimension use `false` by default. Children inherit the parent's rule unless explicitly overridden. Administrators can still deliberately switch lights off or on using the light mod's normal controls. Ordinary players keep their existing interaction restrictions. Already extinguished or empty lights need normal refueling/relighting once; protection does not repair them automatically or prevent physical removal, breaking or every unrelated mod's extinguishing mechanics.
+
+To allow ordinary light fuel/weather behavior in a child such as a survival area:
 
 ```text
 /ffa region flag survival_area lantern_burnout true
@@ -182,7 +186,9 @@ The server-wide protected-area default is in the existing `[defaults]` section o
 lantern_burnout = false
 ```
 
-Existing files missing this new key use `false` automatically. This controls **placed lanterns**, including soul lanterns; torches and carried/dropped lights keep their normal Items behavior. FFA's `fire` flag remains separate. Private fuel/weather adapters are enabled only for the inspected Items **0.1.7** and Additions **0.1.25** layouts; other fuel implementations need verification. Separately, the native guard blocks a protected vanilla/soul lantern's lit-to-unlit write during its scheduled block tick, including when a version-specific adapter is absent. It leaves the callback and its next scheduled check running. Outside that automatic scope, deliberate administrator switches and other valid edits still work. The other mod and clients need no FFA-specific changes. The protection reuses existing checks on loaded lights and does not scan or force-load chunks.
+Existing files missing the key use `false` automatically. FFA's `fire` and snow/ice `weather` flags remain separate. The verified private fuel/weather adapters recognize only the versions listed above. They act at the common light handlers so compatible modded lights are covered without filtering for vanilla lanterns or a particular block-state property. Separate light mods with independent burnout systems need their own compatibility hooks.
+
+A native scheduled-tick safeguard also guards the vanilla torch/lantern families against lit-to-unlit weather changes if a private weather adapter is absent. It retains the callback and its next scheduled check. Manual edits outside that automatic scope still work. No FFA client installation is needed. FFA checks lights already being processed and does not scan or force-load chunks.
 
 ## Protect armor stands and hat stands
 

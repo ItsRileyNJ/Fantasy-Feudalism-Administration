@@ -18,6 +18,6 @@ public abstract class ItemsLanternWeatherMixin {
   @Inject(method = "check", at = @At("HEAD"), cancellable = true)
   private static void ffa$weather(
       ServerLevel level, BlockPos pos, double roll, CallbackInfo callback) {
-    if (LanternProtection.paused(level, pos, level.getBlockState(pos))) callback.cancel();
+    if (LanternProtection.paused(level, pos)) callback.cancel();
   }
 }

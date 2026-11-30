@@ -117,7 +117,7 @@ Mercenaries' `settlement.requireHousingForRestocking` option controls villager r
 
 ## Lanterns go out in protected spawn
 
-Update the **server** to FFA **0.11.2 or later**, remove the old FFA JAR and restart. The earlier private lantern adapter recognized Items 0.1.7 only; the renamed Additions mod uses another package. Version 0.11.2 adds verified Additions 0.1.25 support and a separate native scheduled-weather safeguard.
+Update the **server** to FFA **0.12.2 or later**, remove the old FFA JAR and restart. Version 0.12.2 verifies Additions 0.1.26 and extends `lantern_burnout` to all supported placed, carried and dropped lights. Earlier versions only guarded placed lanterns and may reject newer private handler layouts.
 
 ```text
 /ffa region flag Spawn lantern_burnout false

@@ -67,6 +67,7 @@ public final class Administration {
           switch (System.getProperty("ffa.tests.focus", "all")) {
             case "all" -> e.register(RegressionTests.class);
             case "mannequin" -> e.register(MannequinTrackingRegression.class);
+            case "lighting" -> e.register(LightBurnoutRegression.class);
             default -> throw new IllegalArgumentException("Unknown FFA test focus");
           }
         });

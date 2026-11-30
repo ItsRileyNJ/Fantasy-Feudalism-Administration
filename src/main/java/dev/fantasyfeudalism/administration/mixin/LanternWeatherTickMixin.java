@@ -14,7 +14,12 @@ import org.spongepowered.asm.mixin.Mixin;
 public abstract class LanternWeatherTickMixin {
   @WrapMethod(method = "tickBlock")
   private void ffa$weather(BlockPos pos, Block block, Operation<Void> original) {
-    if (block != Blocks.LANTERN && block != Blocks.SOUL_LANTERN) {
+    if (block != Blocks.LANTERN
+        && block != Blocks.SOUL_LANTERN
+        && block != Blocks.TORCH
+        && block != Blocks.WALL_TORCH
+        && block != Blocks.SOUL_TORCH
+        && block != Blocks.SOUL_WALL_TORCH) {
       original.call(pos, block);
       return;
     }

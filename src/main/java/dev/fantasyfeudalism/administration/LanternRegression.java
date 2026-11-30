@@ -21,7 +21,7 @@ import net.minecraft.world.phys.*;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
-/** Exact Items 0.1.7 fuel/weather handlers plus FFA region inheritance and native interactions. */
+/** Verified Items/Additions fuel/weather handlers, inheritance and native interactions. */
 final class LanternRegression {
   private static final String ITEMS = "com.fantasyfeudalism.items.lighting.";
 
@@ -100,7 +100,7 @@ final class LanternRegression {
             .getModInfo()
             .getVersion()
             .toString()
-            .equals(additions ? "0.1.25" : "0.1.7")) {
+            .matches(additions ? "0\\.1\\.(25|26)" : "0\\.1\\.7")) {
       h.assertTrue(
           !app.settings.defaults.get(Flag.LANTERN_BURNOUT),
           "Lantern protection defaults safely without Items");
@@ -150,7 +150,10 @@ final class LanternRegression {
       var outside = h.absolutePos(new BlockPos(12, 1, 2));
       var torch = h.absolutePos(new BlockPos(3, 1, 2));
       var soul = h.absolutePos(new BlockPos(2, 1, 4));
-      for (var pos : List.of(inside, inherited, outside, torch, soul)) {
+      var wall = h.absolutePos(new BlockPos(3, 1, 4));
+      var soulTorch = h.absolutePos(new BlockPos(3, 1, 6));
+      var soulWall = h.absolutePos(new BlockPos(6, 1, 2));
+      for (var pos : List.of(inside, inherited, outside, torch, soul, wall, soulTorch, soulWall)) {
         for (int dy = -1; dy <= 6; dy++) {
           var at = pos.above(dy);
           blocks.putIfAbsent(at.immutable(), level.getBlockState(at));
@@ -160,7 +163,18 @@ final class LanternRegression {
         var block =
             pos.equals(torch)
                 ? Blocks.TORCH
-                : pos.equals(soul) ? Blocks.SOUL_LANTERN : Blocks.LANTERN;
+                : pos.equals(soul)
+                    ? Blocks.SOUL_LANTERN
+                    : pos.equals(wall)
+                        ? Blocks.WALL_TORCH
+                        : pos.equals(soulTorch)
+                            ? Blocks.SOUL_TORCH
+                            : pos.equals(soulWall) ? Blocks.SOUL_WALL_TORCH : Blocks.LANTERN;
+        if (pos.equals(wall) || pos.equals(soulWall)) {
+          var support = pos.relative(Direction.SOUTH);
+          blocks.putIfAbsent(support, level.getBlockState(support));
+          level.setBlockAndUpdate(support, Blocks.STONE.defaultBlockState());
+        }
         level.setBlockAndUpdate(
             pos, block.defaultBlockState().setValue(BlockStateProperties.LIT, true));
         fuel(fuel, level, pos, 20);
@@ -177,9 +191,14 @@ final class LanternRegression {
           !lit(level, outside) && fuel(fuel, level, outside) == 0,
           "Items' original fuel burnout still runs outside protection");
       h.assertTrue(
-          !lit(level, torch) && fuel(fuel, level, torch) == 0,
-          "Lantern protection does not freeze torches or unrelated lights");
-      h.assertTrue(lit(level, soul), "Soul lantern behavior stays intact");
+          lit(level, torch) && fuel(fuel, level, torch) == 20,
+          "Burnout protection pauses torches as well as lanterns");
+      h.assertTrue(
+          lit(level, wall) && fuel(fuel, level, wall) == 20,
+          "Wall torches inherit the same burnout protection");
+      h.assertTrue(
+          lit(level, soul) && lit(level, soulTorch) && lit(level, soulWall),
+          "All soul light variants retain their native non-burning behavior");
       for (int n = 0; n < 3; n++) tick(fuel, level);
       h.assertTrue(
           lit(level, inside) && fuel(fuel, level, inside) == 20,
@@ -222,6 +241,11 @@ final class LanternRegression {
       // Force the handler's extinguishing branch independently of exposure/heightmap differences.
       // This verifies cancellation of an actual setBlock attempt, not merely absence of rain.
       weather(weather, level, inside);
+      weather(weather, level, torch);
+      weather(weather, level, wall);
+      h.assertTrue(
+          lit(level, torch) && lit(level, wall),
+          "Direct weather handlers also preserve standing and wall torches");
       weather(weather, level, outside);
       h.assertTrue(
           lit(level, inside) && !lit(level, outside),
