@@ -1,4 +1,4 @@
-# Development build 0.12.1
+# Development build 0.12.2
 
 For the server only: Minecraft 1.21.1, NeoForge 21.1.262, Java 21.
 
@@ -45,3 +45,5 @@ Includes administrator `/ffa tphere PLAYER`; this can bring a combat-tagged play
 0.12.0: mannequins turn their heads/bodies toward nearby visible players while staying anchored. Following defaults on with an eight-block radius for existing/new displays. Use `/ffa mannequin follow DISPLAY true|false` and `/ffa mannequin radius DISPLAY BLOCKS` (1–32); the hologram alias also works. Hidden/invisible/spectator/dead players and blocked sightlines are ignored. Tracking/idle rotation uses native packets without a client mod, extra online players or chunk loading. See the mannequin wiki guide.
 
 0.12.1: fixes all 16 name/title color suggestions through both mannequin/hologram commands, including prefix filtering. Text properties are explicit command branches so aliases no longer lose the selected property during completion. See the wiki for the full palette and examples.
+
+0.12.2: supports Additions 0.1.26. The existing `lantern_burnout` flag now pauses all lights handled by the verified Items/Additions fuel/weather systems, including torches, compatible modded placed lights, and carried/dropped lights. Existing settings and child overrides are retained; manual controls remain available. Verification is focused on lighting.

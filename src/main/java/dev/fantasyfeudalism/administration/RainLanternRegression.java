@@ -42,10 +42,17 @@ final class RainLanternRegression {
 
   static void verify(GameTestHelper h, Administration app) throws Exception {
     if (!Blocks.LANTERN.defaultBlockState().hasProperty(BlockStateProperties.LIT)) {
-      h.assertFalse(
-          LanternProtection.paused(
-              h.getLevel(), h.absolutePos(BlockPos.ZERO), Blocks.LANTERN.defaultBlockState()),
-          "Vanilla lanterns without a modded lit state need no adapter");
+      var level = h.getLevel();
+      var pos = h.absolutePos(BlockPos.ZERO);
+      LanternProtection.scheduledWeatherTick(
+          level,
+          pos,
+          () ->
+              h.assertFalse(
+                  LanternProtection.preventWeatherChange(
+                      level, pos, Blocks.LANTERN.defaultBlockState()),
+                  "Native lanterns without a modded lit state have no burnout transition to"
+                      + " guard"));
       return;
     }
     boolean additions = ModList.get().isLoaded("fantasy_feudalism_additions");
@@ -138,9 +145,8 @@ final class RainLanternRegression {
           lit(level, inside) && lit(level, childPos) && !lit(level, outside),
           "Actual scheduled storm callbacks preserve spawn/child lanterns and extinguish exposed"
               + " wilderness lanterns");
-      h.assertFalse(
-          lit(level, torch),
-          "Lantern storm protection leaves ordinary torches under their own rules");
+      h.assertTrue(
+          lit(level, torch), "Burnout protection also preserves torches during scheduled storms");
       h.assertTrue(
           level.getBlockTicks().hasScheduledTick(inside, Blocks.LANTERN),
           "Protected weather callbacks still schedule their next check");

@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 import dev.fantasyfeudalism.administration.LanternProtection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -27,9 +26,8 @@ public abstract class ItemsLanternFuelMixin {
             value = "FIELD",
             target = "Lcom/fantasyfeudalism/additions/lighting/LightFuel$Entry;soul:Z")
       })
-  private static boolean ffa$pause(
-      boolean soul, @Local ServerLevel level, @Local BlockPos pos, @Local BlockState state) {
+  private static boolean ffa$pause(boolean soul, @Local ServerLevel level, @Local BlockPos pos) {
     // Skip this iteration exactly like a non-burning light; never refill or rewrite its soul flag.
-    return soul || LanternProtection.paused(level, pos, state);
+    return soul || LanternProtection.paused(level, pos);
   }
 }

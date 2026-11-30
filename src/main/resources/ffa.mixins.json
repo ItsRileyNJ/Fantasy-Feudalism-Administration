@@ -53,6 +53,7 @@
     "FtbDenarTaskMixin",
     "ItemsLanternFuelMixin",
     "ItemsLanternWeatherMixin",
+    "ItemsLightItemFuelMixin",
     "ArmorStandEquipmentMixin",
     "HatStandEquipmentMixin",
     "WeatherMixin",

@@ -149,7 +149,8 @@ catch_fire = false
 vehicle_enter = false
 flint_and_steel = false
 shears = false
-# Pause supported placed-lantern fuel use and prevent scheduled storm extinguishing.
+# Pause fuel use and automatic weather burnout for all supported lights.
+# Includes placed, carried and dropped lights.
 lantern_burnout = false
 # Permit natural snow/ice, precipitation block effects and natural lightning.
 weather = false

@@ -3,13 +3,10 @@ package dev.fantasyfeudalism.administration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-/**
- * Only natural burnout of placed lanterns; manual switches and other lights keep their own rules.
- */
+/** Natural fuel/weather burnout only; manual light controls retain their own permissions. */
 public final class LanternProtection {
   private record WeatherTick(ServerLevel level, BlockPos pos) {}
 
@@ -39,12 +36,11 @@ public final class LanternProtection {
     return before.is(after.getBlock())
         && before.hasProperty(BlockStateProperties.LIT)
         && before.getValue(BlockStateProperties.LIT)
-        && paused(tick.level, pos, before);
+        && paused(tick.level, pos);
   }
 
-  public static boolean paused(ServerLevel level, BlockPos pos, BlockState state) {
-    return (state.is(Blocks.LANTERN) || state.is(Blocks.SOUL_LANTERN))
-        && state.hasProperty(BlockStateProperties.LIT)
-        && Protection.block(level, pos, Model.Flag.LANTERN_BURNOUT);
+  public static boolean paused(ServerLevel level, BlockPos pos) {
+    // Called from verified light handlers, including pedestal bases without a LIT property.
+    return Protection.block(level, pos, Model.Flag.LANTERN_BURNOUT);
   }
 }
