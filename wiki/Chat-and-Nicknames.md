@@ -142,3 +142,5 @@ FFA changes the server's display-name component and leaves signed chat-message b
 ```
 
 Self-service underline uses the existing `ffa.chat.format` permission. Administrators assign it through `chat set PLAYER name_underlined true` or `title_underlined true`; ranks use the matching `ffa.chat.style.…` Boolean nodes above. Personal values override rank defaults, including an explicit false; `inherit` returns to the rank style. Region notices have [their own underline settings](Regions.md).
+
+For private party/settlement channels, public chat switching and opt-in administrator monitoring, see [Parties and settlement chat](Parties-and-Settlement-Chat.md).

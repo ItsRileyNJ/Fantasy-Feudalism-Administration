@@ -30,6 +30,7 @@ final class CommandTree {
   }
 
   static void addTo(LiteralArgumentBuilder<CommandSourceStack> root) {
+    GroupChatCommands.addTo(root);
     MannequinCommands.addTo(root);
     SoundCommands.addTo(root);
     RulesCommands.addTo(root);

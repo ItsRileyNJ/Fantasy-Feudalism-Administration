@@ -4,15 +4,15 @@ A server-side NeoForge 21.1.262 mod for Minecraft 1.21.1 and Java 21. Players do
 
 **[Open the complete mod wiki](wiki/Home.md)** — installation, every command, configuration, regions, portals, shops, built-in ranks, chat styling, compatibility, recovery and IntelliJ guides.
 
-**Development release 0.12.3.** Read [validation and limits](docs/VALIDATION.md) before deployment. Use a copy of your server world for the first installation.
+**Development release 0.13.0.** Read [validation and limits](docs/VALIDATION.md) before deployment. Use a copy of your server world for the first installation.
 
 ## Installation
 
-1. Put the built `fantasy-feudalism-administration-0.12.3.jar` in the **server's** `mods` directory.
+1. Put the built `fantasy-feudalism-administration-0.13.0.jar` in the **server's** `mods` directory.
 2. Start the server. General settings are created in `config/ffa/server.toml`. World data is stored in `<world>/ffa/`.
 3. As an operator, stand at one corner of spawn and run `/ffa pos1`. Stand at the opposite corner and run `/ffa pos2`. Run `/ffa spawn create`.
 4. Stand at a safe arrival location with solid ground and run `/ffa spawn setpoint`.
-5. Players use `/ffa spawn`. All commands are under `/ffa`; vanilla, FTB Essentials and Mercenaries keep their own command roots.
+5. Players use `/ffa spawn`. Administration commands are under `/ffa`; chat also has `/p`, `/s` and `/t` aliases. Vanilla, FTB Essentials and Mercenaries keep their own command roots.
 
 Protected regions cover the world's full build height. Spawn children must lie entirely within the main spawn. Sibling and standalone overlaps are rejected. A region touching a claimed Mercenaries settlement is rejected unless its creator explicitly adds `override`; configuration uses `settlementOverride = true`.
 
@@ -88,3 +88,5 @@ Version 0.12.1 fixes name/title color Tab suggestions for both `/ffa mannequin` 
 Version 0.12.2 supports Additions 0.1.26 and extends the existing `lantern_burnout` flag to all supported placed, carried and dropped lights, preserving fuel and blocking automatic weather extinguishing in protected regions. See [lighting protection](wiki/Flags-and-Interactions.md#keep-spawn-lanterns-lit).
 
 Version 0.12.3 verifies Mercenaries 1.20.6 and fixes the adapter version rejection that prevented startup after upgrading that mod. Existing towns, region-overlap protections and restocking configuration are preserved. See [compatibility](wiki/Mod-Compatibility.md).
+
+Version 0.13.0 adds [persistent parties and settlement chat](wiki/Parties-and-Settlement-Chat.md), recipient-bound Accept/Decline invitations, remembered `/p` party / `/s` settlement / `/t` public channels, and separate opt-in administrator monitors. Settlement chat automatically follows the single settlement recorded by Mercenaries.

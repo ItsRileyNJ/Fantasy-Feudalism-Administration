@@ -393,7 +393,22 @@ public final class Moderation {
       root = node.getName();
     }
     boolean allowed =
-        Set.of("msg", "tell", "w", "me", "say", "teammsg", "tm", "help").contains(root)
+        Set.of(
+                    "msg",
+                    "tell",
+                    "w",
+                    "me",
+                    "say",
+                    "teammsg",
+                    "tm",
+                    "help",
+                    "p",
+                    "s",
+                    "t",
+                    "party",
+                    "settlementchat",
+                    "publicchat")
+                .contains(root)
             || root.equals("ffa")
                 && (parsed.size() == 1
                     || Set.of(
@@ -403,7 +418,10 @@ public final class Moderation {
                             "whisper",
                             "whisperaccept",
                             "whisperdeny",
-                            "whisperforget")
+                            "whisperforget",
+                            "party",
+                            "settlementchat",
+                            "publicchat")
                         .contains(parsed.get(1).getNode().getName()));
     if (confined(player) && !allowed) {
       e.setCanceled(true);

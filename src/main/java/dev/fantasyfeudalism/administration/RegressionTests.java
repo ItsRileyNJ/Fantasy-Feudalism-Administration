@@ -218,6 +218,7 @@ public final class RegressionTests {
       ranks(h, p, app);
       chatStyles(h, p, app);
       ToolsRegression.verify(h, p, app);
+      GroupChatRegression.verify(h, app);
       UsabilityRegression.verify(h, p, app);
       ProjectileRegression.verify(h, p, app);
       app.combat.clear(p);

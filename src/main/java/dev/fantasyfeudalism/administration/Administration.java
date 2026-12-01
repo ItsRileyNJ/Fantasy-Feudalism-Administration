@@ -30,6 +30,7 @@ public final class Administration {
   public CommandPermissions commandPermissions;
   public ChatStyles chatStyles;
   public Vanish vanish;
+  public GroupChats groupChats;
   public Whispers whispers;
   public Teleports teleports;
   public BackHistory backHistory;
@@ -69,6 +70,7 @@ public final class Administration {
             case "mannequin" -> e.register(MannequinTrackingRegression.class);
             case "lighting" -> e.register(LightBurnoutRegression.class);
             case "mercenaries" -> e.register(MercenariesRegression.class);
+            case "groupchat" -> e.register(GroupChatRegression.class);
             default -> throw new IllegalArgumentException("Unknown FFA test focus");
           }
         });
@@ -128,6 +130,8 @@ public final class Administration {
       protection = new Protection(this);
       regionActions = new RegionActions(this);
       NeoForge.EVENT_BUS.register(regionActions);
+      groupChats = new GroupChats(this);
+      NeoForge.EVENT_BUS.register(groupChats);
       whispers = new Whispers(this);
       vanish = new Vanish(this);
       NeoForge.EVENT_BUS.register(whispers);
@@ -197,6 +201,7 @@ public final class Administration {
     if (commandPermissions != null) commandPermissions.close();
     if (chatStyles != null) NeoForge.EVENT_BUS.unregister(chatStyles);
     if (vanish != null) NeoForge.EVENT_BUS.unregister(vanish);
+    if (groupChats != null) NeoForge.EVENT_BUS.unregister(groupChats);
     if (whispers != null) NeoForge.EVENT_BUS.unregister(whispers);
     server = null;
   }
