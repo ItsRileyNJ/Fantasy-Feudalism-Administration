@@ -106,7 +106,7 @@ final class GroupChatCommands {
                                           .server
                                           .getPlayerList()
                                           .getPlayerByName(text(c, "player"));
-                                  if (to == null)
+                                  if (to == null || !Vanish.canSee(p, to))
                                     throw new IllegalArgumentException("Player is offline.");
                                   chats().invite(p, to);
                                 }))));

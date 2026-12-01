@@ -13,7 +13,7 @@ Alice creates a party and invites Bob:
 /p invite Bob
 ```
 
-Bob receives a message and **green Accept** / **red Decline** buttons. Clicking Accept joins Alice's party; Decline leaves Bob outside it. Bob can also use `/p accept` or `/p decline` for the current invitation. The UUID commands embedded in the buttons are single-use and valid only for the invited player. Invitations expire after **60 seconds**, are canceled when either player disconnects, and do not survive a server restart. Leaving, leadership changes, member removal and disbanding invalidate that party's outstanding invitations. An invitation never lets someone replace their current party.
+Bob receives a message and **green Accept** / **red Decline** buttons. Clicking Accept joins Alice's party; Decline leaves Bob outside it. Bob can also use `/p accept` or `/p decline` for the current invitation. The UUID commands embedded in the buttons are single-use and valid only for the invited player. Invitations expire after **60 seconds**, are canceled when either player disconnects or enters vanish, and do not survive a server restart. Leaving, leadership changes, member removal and disbanding invalidate that party's outstanding invitations. An invitation never lets someone replace their current party.
 
 Each player can belong to **one party**, with up to **32 members**. Creating, inviting and accepting do not automatically redirect public chat: use `/p` or send a party message when ready. A leader can invite online visible players. Ignore settings also reject party invitations from an ignored sender, and invitations have a short anti-spam delay.
 

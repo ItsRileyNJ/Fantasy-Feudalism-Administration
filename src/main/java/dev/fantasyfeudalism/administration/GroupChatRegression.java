@@ -237,6 +237,16 @@ public final class GroupChatRegression {
       var hiddenInvite = app.groupChats.invitation(admin.getUUID());
       app.vanish.toggle(admin);
       try {
+        outgoing(a);
+        h.assertTrue(
+            cmd(app, a, "p invite partyAdmin") == 0 && messages(a).contains("Player is offline."),
+            "Inviting a vanished player has the same response as an offline target");
+        outgoing(other);
+        h.assertTrue(
+            cmd(app, other, "p invite partyAdmin") == 0
+                && messages(other).contains("Player is offline."),
+            "Hidden target lookup stays offline-equivalent even when the sender has no party");
+
         failure(
             h,
             () -> app.groupChats.answer(admin, true, hiddenInvite.token()),
@@ -252,8 +262,22 @@ public final class GroupChatRegression {
       } finally {
         app.vanish.toggle(admin);
       }
-      app.groupChats.answer(admin, false, hiddenInvite.token());
+      h.assertTrue(
+          app.groupChats.invitation(admin.getUUID()) == null,
+          "Entering vanish cancels incoming invitations just like logout");
       app.groupChats.monitor(admin, "party", false);
+      app.groupChats.create(admin);
+      time.addAndGet(1000);
+      app.groupChats.invite(admin, other);
+      app.vanish.toggle(admin);
+      try {
+        h.assertTrue(
+            app.groupChats.invitation(other.getUUID()) == null,
+            "Entering vanish also cancels outgoing invitations just like logout");
+      } finally {
+        app.vanish.toggle(admin);
+      }
+      app.groupChats.manage(admin, "disband", "");
       var reloaded = new Storage(app.storage.directory);
       h.assertTrue(
           reloaded.state().parties.size() == app.storage.state().parties.size()

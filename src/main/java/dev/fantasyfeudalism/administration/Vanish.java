@@ -86,6 +86,7 @@ public final class Vanish {
           });
       hidden.add(player.getUUID());
       app.whispers.cancelFor(player.getUUID());
+      if (app.groupChats != null) app.groupChats.cancelFor(player.getUUID());
       app.teleports.cancel(player, false);
       player.setGameMode(GameType.SPECTATOR);
       refresh(null);

@@ -126,8 +126,8 @@ public final class GroupChats {
   public void invite(ServerPlayer from, ServerPlayer to) throws Exception {
     speaking(from);
     String id = leader(from);
-    if (from == to || !Vanish.canSee(from, to))
-      throw new IllegalArgumentException("Choose another online player.");
+    if (!Vanish.canSee(from, to)) throw new IllegalArgumentException("Player is offline.");
+    if (from == to) throw new IllegalArgumentException("Choose another player.");
     if (partyId(to.getUUID()) != null)
       throw new IllegalArgumentException("That player is already in a party.");
     if (party(from).members.size() >= 32)
@@ -387,11 +387,14 @@ public final class GroupChats {
     }
   }
 
-  @SubscribeEvent
-  public void logout(PlayerEvent.PlayerLoggedOutEvent event) {
-    var id = event.getEntity().getUUID();
+  public void cancelFor(UUID id) {
     invites.values().removeIf(i -> i.recipient.equals(id) || i.leader.equals(id));
     cooldown.remove(id);
+  }
+
+  @SubscribeEvent
+  public void logout(PlayerEvent.PlayerLoggedOutEvent event) {
+    cancelFor(event.getEntity().getUUID());
   }
 
   @SubscribeEvent
