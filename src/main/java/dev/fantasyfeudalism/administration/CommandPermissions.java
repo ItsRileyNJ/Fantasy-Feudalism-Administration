@@ -25,7 +25,9 @@ public final class CommandPermissions {
     index(root, "command", Collections.newSetFromMap(new IdentityHashMap<>()));
     for (var entry : paths.entrySet()) {
       var node = entry.getKey();
-      if (entry.getValue().equals("command.ffa") || entry.getValue().startsWith("command.ffa.")) {
+      if (Commands.nativeRequirement(node) != null
+          || entry.getValue().equals("command.ffa")
+          || entry.getValue().startsWith("command.ffa.")) {
         Predicate<CommandSourceStack> nativeRequirement = Commands.nativeRequirement(node);
         if (nativeRequirement != null) {
           Predicate<CommandSourceStack> original = node.getRequirement();
@@ -88,7 +90,9 @@ public final class CommandPermissions {
   public Set<String> nodes() {
     Set<String> nodes = new TreeSet<>();
     for (var node : originals.keySet())
-      if (!paths.get(node).equals("command.ffa") && !paths.get(node).startsWith("command.ffa."))
+      if (Commands.nativeRequirement(node) == null
+          && !paths.get(node).equals("command.ffa")
+          && !paths.get(node).startsWith("command.ffa."))
         nodes.add(canonical(node).toLowerCase(Locale.ROOT));
     return nodes;
   }

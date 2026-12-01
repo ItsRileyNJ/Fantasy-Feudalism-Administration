@@ -152,6 +152,8 @@ public final class Model {
     public long pvpToggleAfter;
     public Map<String, String> chat = new TreeMap<>();
     public boolean vanished, whisperMonitor = true;
+    public boolean partyMonitor, settlementMonitor;
+    public String chatChannel = "public";
     public String vanishMode;
     public Set<String> whisperAllowed = new HashSet<>();
     public boolean joined, requestsEnabled = true;
@@ -292,7 +294,13 @@ public final class Model {
     }
   }
 
+  public static final class Party {
+    public String leader;
+    public Map<String, String> members = new TreeMap<>();
+  }
+
   public static final class State {
+    public Map<String, Party> parties = new TreeMap<>();
     public Map<String, Mannequin> mannequins = new TreeMap<>();
     public Map<String, QuestReceipt> questReceipts = new TreeMap<>();
     public Map<String, SoundRegion> soundRegions = new TreeMap<>();

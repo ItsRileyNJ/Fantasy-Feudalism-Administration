@@ -1,6 +1,6 @@
 # Fantasy Feudalism: Administration Wiki
 
-The operator and player manual for **development version 0.12.3**, Minecraft **1.21.1**, NeoForge **21.1.262**, and **Java 21**.
+The operator and player manual for **development version 0.13.0**, Minecraft **1.21.1**, NeoForge **21.1.262**, and **Java 21**.
 
 FFA manages protected spawn regions, configurable interactions, safe travel, dyeable portals, and virtual **Denar** shops. Install FFA on the server; players do not need the FFA JAR. Other mods can have their own client requirements.
 
@@ -21,6 +21,7 @@ FFA manages protected spawn regions, configurable interactions, safe travel, dye
 | Create Denar shops, fund players, or enable transfers | [Economy and shops](Economy-and-Shops.md) |
 | Create and assign ranks, inherit permissions, or control other mods' commands | [Built-in ranks](Ranks.md) |
 | Vanish or edit an online player's inventory | [Staff tools](Staff-Tools.md) |
+| Create parties or use automatic settlement chat | [Parties and settlement chat](Parties-and-Settlement-Chat.md) |
 | Send consent-based whispers, monitor them, or view player stats | [Whispers and stats](Whispers-and-Stats.md) |
 | Assign chat colors, nicknames, titles, bold, and italic | [Chat and nicknames](Chat-and-Nicknames.md) |
 | Give a rank management rights or restrict a gate to a group/team | [Permissions and access](Permissions-and-Access.md) |
@@ -33,7 +34,7 @@ FFA manages protected spawn regions, configurable interactions, safe travel, dye
 
 ## Three rules to remember
 
-1. All commands start with **`/ffa`**. `/spawn`, `/warp`, and `/home` from other mods are separate commands. Type `/ffa`, add a space, and press **Tab**.
+1. Administration commands start with **`/ffa`**; chat also has **`/p`**, **`/s`** and **`/t`** aliases. `/spawn`, `/warp`, and `/home` from other mods are separate commands. Type `/ffa`, add a space, and press **Tab**.
 2. **Operators are exempt from gameplay restrictions.** Test protection with a nonoperator account; switching an operator to Survival does not remove the exemption.
 3. The **spawn teleport point** and **spawn protection region** are separate. Set both. Moving the teleport point does not move the region.
 

@@ -27,7 +27,9 @@ public final class Commands {
     var root = literal("ffa").executes(c -> help(c.getSource()));
     CommandTree.addTo(root);
     NATIVE_REQUIREMENTS.clear();
-    capture(e.getDispatcher().register(root));
+    var registered = e.getDispatcher().register(root);
+    capture(registered);
+    GroupChatCommands.aliases(e.getDispatcher(), registered).forEach(Commands::capture);
   }
 
   private static void capture(com.mojang.brigadier.tree.CommandNode<CommandSourceStack> node) {

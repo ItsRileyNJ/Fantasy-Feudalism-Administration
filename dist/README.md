@@ -1,4 +1,4 @@
-# Development build 0.12.3
+# Development build 0.13.0
 
 For the server only: Minecraft 1.21.1, NeoForge 21.1.262, Java 21.
 
@@ -49,3 +49,5 @@ Includes administrator `/ffa tphere PLAYER`; this can bring a combat-tagged play
 0.12.2: supports Additions 0.1.26. The existing `lantern_burnout` flag now pauses all lights handled by the verified Items/Additions fuel/weather systems, including torches, compatible modded placed lights, and carried/dropped lights. Existing settings and child overrides are retained; manual controls remain available. Verification is focused on lighting.
 
 0.12.3: accepts the inspected Mercenaries 1.20.6 settlement API, fixing startup refusal after updating from 1.20.5. Existing 1.20.4/1.20.5 support, town overlap rejection/overrides, membership, settlement names and Mercenaries housing-restock configuration are preserved. Local checks use the focused settlement fixture; no new whole-mod compatibility run is claimed.
+
+0.13.0: persistent parties, leader management, clickable single-use invitations, party chat via `/p`, automatic Mercenaries settlement chat via `/s`, and public chat via `/t`. The last-used channel is saved; admin party/settlement monitoring is separately opt-in. Membership is checked live, and missing membership never redirects private messages to public. Verification is focused on chat.

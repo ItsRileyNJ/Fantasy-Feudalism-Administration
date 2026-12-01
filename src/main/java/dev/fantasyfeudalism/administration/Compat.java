@@ -257,6 +257,41 @@ public final class Compat {
     return ranks.active(p.getUUID()).contains(id) || permission(p, "group." + id);
   }
 
+  public record SettlementChat(String key, String name, String dimension, Set<UUID> members) {}
+
+  public List<SettlementChat> chatSettlements(ServerPlayer player) {
+    if (!townInstalled || !townReady)
+      throw new IllegalArgumentException(
+          "Settlement chat is unavailable; a supported Mercenaries installation is required.");
+    List<SettlementChat> result = new ArrayList<>();
+    try {
+      for (var level : player.server.getAllLevels()) {
+        for (Object village : (Collection<?>) all.invoke(get.invoke(null, level))) {
+          var chief = (UUID) owner.get(village);
+          if (chief == null) continue;
+          Set<UUID> recipients = new HashSet<>();
+          for (Object member : (Set<?>) members.get(village)) recipients.add((UUID) member);
+          recipients.add(chief);
+          if (!recipients.contains(player.getUUID())) continue;
+          String dimension = level.dimension().location().toString();
+          String key = dimension + "|" + ((BlockPos) center.get(village)).asLong();
+          String name = (String) settlementName.get(village);
+          result.add(
+              new SettlementChat(
+                  key,
+                  name == null || name.isBlank() ? "Unnamed settlement" : name,
+                  dimension,
+                  Set.copyOf(recipients)));
+        }
+      }
+    } catch (ReflectiveOperationException | ClassCastException ex) {
+      throw new IllegalArgumentException(
+          "Settlement chat is unavailable; the settlement adapter could not read membership.", ex);
+    }
+    result.sort(Comparator.comparing(SettlementChat::name).thenComparing(SettlementChat::key));
+    return List.copyOf(result);
+  }
+
   public String settlementNames(ServerPlayer player) {
     if (!townInstalled) return "not installed";
     if (!townReady) return "adapter unavailable";

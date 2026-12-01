@@ -31,6 +31,7 @@ public final class Storage {
         || state.rulesRoom == null
         || state.questReceipts == null
         || state.soundRegions == null
+        || state.parties == null
         || state.mannequins == null
         || state.npcShops == null
         || state.players == null
@@ -41,6 +42,7 @@ public final class Storage {
         || state.jailCells == null)
       throw new IOException(
           "Invalid state.json; restore an offline backup. File was not modified.");
+    GroupChats.validate(state);
     for (var entry : state.worldBorders.entrySet()) {
       if (entry.getKey() == null || entry.getValue() == null)
         throw new IOException("Invalid world border in state.json.");

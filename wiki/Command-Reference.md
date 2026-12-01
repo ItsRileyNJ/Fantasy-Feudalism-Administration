@@ -2,7 +2,7 @@
 
 [Wiki home](Home.md) · [First setup](Getting-Started.md)
 
-This reference covers **0.12.3**. Commands are lowercase, under `/ffa`, and accept Tab completion. `<value>` means replace the placeholder; `[value]` means optional. Do not type the brackets. Most player arguments use online player names. Rank/chat management also accepts full lowercase offline UUIDs. Arbitrary selectors are not supported.
+This reference covers **0.13.0**. Commands are lowercase and accept Tab completion. Administration uses `/ffa`; chat also has `/p`, `/s` and `/t` aliases. `<value>` means replace the placeholder; `[value]` means optional. Do not type the brackets. Most player arguments use online player names. Rank/chat management also accepts full lowercase offline UUIDs. Arbitrary selectors are not supported.
 
 Examples containing a message or a team center must quote strings with spaces. Administrative changes must validate and persist before they report success; responses are private to the initiating source.
 
@@ -311,3 +311,29 @@ Creation uses `/ffa pos1` and `/ffa pos2` in the same dimension. Upload mono Ogg
 ```
 
 Full administrators only; both roots are hidden from ordinary players. Tracking defaults to on within 8 blocks, with a per-display radius of 1–32 blocks. Create/move/face use the executing player's location or look direction. Equipment copying needs an online source player and never moves real items. Text values containing spaces need quotes. See [all text properties, skin lookup behavior, and a founder example](Mannequins-and-Holograms.md).
+
+## Parties and settlement chat
+
+```text
+/p create
+/p invite PLAYER
+/p accept [INVITATION_UUID]
+/p decline [INVITATION_UUID]
+/p list
+/p kick MEMBER
+/p leader MEMBER
+/p disband
+/p leave
+/p [MESSAGE]
+/s [MESSAGE]
+/s list
+/t [MESSAGE]
+/p monitor on
+/p monitor off
+/s monitor on
+/s monitor off
+```
+
+`/p`, `/s` and `/t` select party, settlement and public chat; adding a message sends it and selects that channel. Normal chat keeps using the selected channel across reconnects/restarts. Use the invitation's green Accept/red Decline buttons, or `/p accept`/`/p decline`. Parties are saved, with one party per player and a 32-member limit. Invite/kick/leader/disband require the party leader; an offline member can be kicked by saved name or UUID. Settlement chat is automatically available to the owner and added members of their single Mercenaries settlement; there is no selection or separate enrollment.
+
+Monitoring commands require full administration and remain hidden from ordinary players. Both monitors default off and are saved independently for each administrator. Full forms are `/ffa party ...`, `/ffa settlementchat ...` and `/ffa publicchat ...`; use them if another mod owns a short alias. See [examples, privacy and persistence](Parties-and-Settlement-Chat.md).
