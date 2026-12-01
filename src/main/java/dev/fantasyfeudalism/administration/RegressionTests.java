@@ -975,7 +975,7 @@ public final class RegressionTests {
     }
   }
 
-  private static void mercenaries(GameTestHelper h, ServerPlayer player, Administration app)
+  static void mercenaries(GameTestHelper h, ServerPlayer player, Administration app)
       throws Exception {
     Class<?> cls = Class.forName("dev.villagerscontract.VillageBells"),
         village = Class.forName("dev.villagerscontract.VillageBells$Village");

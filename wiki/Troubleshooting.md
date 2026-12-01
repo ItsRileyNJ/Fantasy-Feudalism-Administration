@@ -109,6 +109,12 @@ A value around `1000` (for example, `1063` shortly after `/time set day`) is day
 For an affected shader user, temporarily disable the shader pack, then run `/time set day` again while shaders remain disabled. In the reported Mellow Shaders case, disabling shaders alone retained the night view; setting day again refreshed it. Re-enable the pack afterward. If night returns, check the shader pack/loader versions and any time or sky overrides. This workaround does not require replacing world chunks, recreating spawn, or changing its dimension definition.
 
 
+## Startup fails after updating Mercenaries to 1.20.6
+
+`Unverified Mercenaries version: 1.20.6`, followed by `FFA startup refused: ... settlement adapter is unavailable`, is a real startup failure. FFA 0.12.2 and earlier reject this newer version before connecting to its settlement API. Install **FFA 0.12.3 or later**, remove the old FFA JAR, and restart. Keep your existing Mercenaries JAR, towns and region settings.
+
+The supplied 1.20.6 settlement API was inspected and checked with the native settlement fixture. No global settlement override or disabled compatibility check is required merely to upgrade. A genuine overlap with an owned settlement still requires the normal deliberate region override. The earlier NeoForge world-save version-change warning is separate from this adapter exception.
+
 ## Startup fails after updating Mercenaries to 1.20.5
 
 `Unverified Mercenaries version: 1.20.5`, followed by `FFA startup refused: ... settlement adapter is unavailable`, means FFA's old adapter version check rejected the installed Mercenaries version. Use **FFA 0.8.3 or later**, which verifies and supports the supplied 1.20.5 settlement API while retaining 1.20.4 support.

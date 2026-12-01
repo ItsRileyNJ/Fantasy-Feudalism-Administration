@@ -68,6 +68,7 @@ public final class Administration {
             case "all" -> e.register(RegressionTests.class);
             case "mannequin" -> e.register(MannequinTrackingRegression.class);
             case "lighting" -> e.register(LightBurnoutRegression.class);
+            case "mercenaries" -> e.register(MercenariesRegression.class);
             default -> throw new IllegalArgumentException("Unknown FFA test focus");
           }
         });

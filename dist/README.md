@@ -1,10 +1,10 @@
-# Development build 0.12.2
+# Development build 0.12.3
 
 For the server only: Minecraft 1.21.1, NeoForge 21.1.262, Java 21.
 
 Download the JAR using GitHub's Download raw file button, and place it in the server mods directory. See the root README for setup and docs/VALIDATION.md for the staging acceptance checklist. This is a development build.
 
-260 policy/persistence/rank/chat/parser checks and the headless regression suite passed with the supplied Mercenaries 1.20.4 and 1.20.5 alongside Easy NPC core/UI/bundle 7.20.0. Easy NPC 7.18.0 compatibility was also verified in 0.8.2. FTB Ranks 2101.1.5 was checked against its public source API; the exact binary was not supplied for runtime testing.
+Earlier releases: 260 policy/persistence/rank/chat/parser checks and the headless regression suite passed with the supplied Mercenaries 1.20.4 and 1.20.5 alongside Easy NPC core/UI/bundle 7.20.0. Easy NPC 7.18.0 compatibility was also verified in 0.8.2. FTB Ranks 2101.1.5 was checked against its public source API; the exact binary was not supplied for runtime testing.
 
 SHA-256 is listed in SHA256SUMS. Third-party mods are not bundled.
 
@@ -47,3 +47,5 @@ Includes administrator `/ffa tphere PLAYER`; this can bring a combat-tagged play
 0.12.1: fixes all 16 name/title color suggestions through both mannequin/hologram commands, including prefix filtering. Text properties are explicit command branches so aliases no longer lose the selected property during completion. See the wiki for the full palette and examples.
 
 0.12.2: supports Additions 0.1.26. The existing `lantern_burnout` flag now pauses all lights handled by the verified Items/Additions fuel/weather systems, including torches, compatible modded placed lights, and carried/dropped lights. Existing settings and child overrides are retained; manual controls remain available. Verification is focused on lighting.
+
+0.12.3: accepts the inspected Mercenaries 1.20.6 settlement API, fixing startup refusal after updating from 1.20.5. Existing 1.20.4/1.20.5 support, town overlap rejection/overrides, membership, settlement names and Mercenaries housing-restock configuration are preserved. Local checks use the focused settlement fixture; no new whole-mod compatibility run is claimed.
