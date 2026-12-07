@@ -109,6 +109,12 @@ A value around `1000` (for example, `1063` shortly after `/time set day`) is day
 For an affected shader user, temporarily disable the shader pack, then run `/time set day` again while shaders remain disabled. In the reported Mellow Shaders case, disabling shaders alone retained the night view; setting day again refreshed it. Re-enable the pack afterward. If night returns, check the shader pack/loader versions and any time or sky overrides. This workaround does not require replacing world chunks, recreating spawn, or changing its dimension definition.
 
 
+## Startup fails after updating Mercenaries to 1.20.12
+
+`Unverified Mercenaries version: 1.20.12` followed by `FFA startup refused: ... settlement adapter is unavailable` means an older FFA rejected the newer mod version. Install **FFA 0.13.1 or later**, remove the old FFA JAR and restart. Keep the supplied Mercenaries 1.20.12 JAR, existing towns and region settings.
+
+The settlement and chat adapters were checked against the supplied 1.20.12 JAR. The update preserves town-overlap rejection and deliberate region overrides; globally overriding regions or disabling compatibility is unnecessary merely to upgrade. Existing `/s` chat follows native settlement membership automatically.
+
 ## Startup fails after updating Mercenaries to 1.20.6
 
 `Unverified Mercenaries version: 1.20.6`, followed by `FFA startup refused: ... settlement adapter is unavailable`, is a real startup failure. FFA 0.12.2 and earlier reject this newer version before connecting to its settlement API. Install **FFA 0.12.3 or later**, remove the old FFA JAR, and restart. Keep your existing Mercenaries JAR, towns and region settings.

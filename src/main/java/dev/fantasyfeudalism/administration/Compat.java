@@ -36,7 +36,7 @@ public final class Compat {
                 .getModInfo()
                 .getVersion()
                 .toString();
-        if (!Set.of("1.20.4", "1.20.5", "1.20.6").contains(version))
+        if (!Set.of("1.20.4", "1.20.5", "1.20.6", "1.20.12").contains(version))
           throw new ReflectiveOperationException("Unverified Mercenaries version: " + version);
         villageClass = Class.forName("dev.villagerscontract.VillageBells");
         Class<?> v = Class.forName("dev.villagerscontract.VillageBells$Village");
