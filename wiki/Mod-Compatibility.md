@@ -4,7 +4,7 @@
 
 ## Fantasy Feudalism: Mercenaries
 
-The supplied Mercenaries **1.20.4, 1.20.5 and 1.20.6** versions target **Minecraft 1.21.1 / NeoForge 21.1.262 or a supported later 21.1 patch**. FFA **0.12.3** supports all three inspected settlement APIs. For Mercenaries **1.20.6**, use FFA **0.12.3 or later**; older FFA versions reject it as unverified. These are Mercenaries version numbers, not Minecraft versions.
+The supplied Mercenaries **1.20.4, 1.20.5, 1.20.6 and 1.20.12** versions target **Minecraft 1.21.1 / NeoForge 21.1.262 or a supported later 21.1 patch**. FFA **0.13.1** supports all four inspected settlement APIs. Mercenaries **1.20.12** requires FFA **0.13.1 or later**; Mercenaries **1.20.6** requires FFA **0.12.3 or later**. Earlier FFA versions reject newer unverified APIs. These are Mercenaries version numbers, not Minecraft versions.
 
 Mercenaries retains its town system, commands, bell groups, owners, members, enemies and item-based payments. FFA reads its settlement data for overlap and membership checks; it does not replace the system or automatically convert its payment items to Denar.
 
@@ -18,9 +18,11 @@ No Mercenaries patch was needed for the tested adapter. A future public settleme
 
 ### Optional housing checks for villager restocking
 
-Mercenaries 1.20.5 and 1.20.6 let you set `requireHousingForRestocking = false` under `[settlement]` in its `ffm-caravans-server.toml`. Edit the effective file in `config/` or the world `serverconfig/` override, then restart. Villagers use vanilla restocking requirements, including workstation access. This setting controls housing validation for restocking; town ownership, bell groups, management and FFA's region-overlap checks remain active.
+Mercenaries 1.20.5, 1.20.6 and 1.20.12 let you set `requireHousingForRestocking = false` under `[settlement]` in its `ffm-caravans-server.toml`. Edit the effective file in `config/` or the world `serverconfig/` override, then restart. Villagers use vanilla restocking requirements, including workstation access. This setting controls housing validation for restocking; town ownership, bell groups, management and FFA's region-overlap checks remain active.
 
-If FFA reports **“Unverified Mercenaries version: 1.20.6”**, update to FFA **0.12.3 or later**. For the older **1.20.5** rejection in FFA 0.8.2, FFA **0.8.3 or later** is sufficient. That crash is a version check in the adapter and is independent of this Mercenaries config option. Existing FFA region definitions and Mercenaries towns need no conversion for this compatibility update. An actual claimed-town overlap still needs the normal explicit region override.
+If FFA reports **“Unverified Mercenaries version: 1.20.12”**, update to FFA **0.13.1 or later**. For **“Unverified Mercenaries version: 1.20.6”**, update to FFA **0.12.3 or later**. For the older **1.20.5** rejection in FFA 0.8.2, FFA **0.8.3 or later** is sufficient. That crash is a version check in the adapter and is independent of this Mercenaries config option. Existing FFA region definitions and Mercenaries towns need no conversion for this compatibility update. An actual claimed-town overlap still needs the normal explicit region override.
+
+Mercenaries 1.20.12 retains the inspected bell-group/radius and owner/member APIs. FFA continues to read native membership for automatic single-settlement `/s` chat, including immediate removal of revoked members. Town data, settlement ranks and management remain under Mercenaries’ control; this update adds no replacement town system or manual save conversion. Intermediate versions 1.20.7–1.20.11 were not supplied and are not added to the verified-version list.
 
 ## Easy NPC 7.18.0 and 7.20.0: native Denar trading
 
