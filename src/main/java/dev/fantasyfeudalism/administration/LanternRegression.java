@@ -90,6 +90,12 @@ final class LanternRegression {
   }
 
   static void verify(GameTestHelper h, Administration app) throws Exception {
+    verifyPose(h, app, false);
+    verifyPose(h, app, true);
+  }
+
+  private static void verifyPose(GameTestHelper h, Administration app, boolean hanging)
+      throws Exception {
     boolean additions = ModList.get().isLoaded("fantasy_feudalism_additions");
     String modId = additions ? "fantasy_feudalism_additions" : "fantasy_feudalism_items";
     boolean installed = ModList.get().isLoaded(modId);
@@ -175,10 +181,23 @@ final class LanternRegression {
           blocks.putIfAbsent(support, level.getBlockState(support));
           level.setBlockAndUpdate(support, Blocks.STONE.defaultBlockState());
         }
-        level.setBlockAndUpdate(
-            pos, block.defaultBlockState().setValue(BlockStateProperties.LIT, true));
+        var light = block.defaultBlockState().setValue(BlockStateProperties.LIT, true);
+        if (light.hasProperty(BlockStateProperties.HANGING)) {
+          light = light.setValue(BlockStateProperties.HANGING, hanging);
+          if (hanging) level.setBlockAndUpdate(pos.above(), Blocks.STONE.defaultBlockState());
+        }
+        level.setBlockAndUpdate(pos, light);
         fuel(fuel, level, pos, 20);
       }
+      for (var pos : List.of(inside, inherited, outside, soul)) {
+        var light = level.getBlockState(pos);
+        h.assertTrue(
+            light.getValue(BlockStateProperties.HANGING) == hanging && light.canSurvive(level, pos),
+            "Fuel fixture has valid " + (hanging ? "hanging" : "standing") + " lantern support");
+      }
+      Administration.LOG.info(
+          "FFA lighting fixture: {} lantern fuel and direct weather",
+          hanging ? "hanging" : "standing");
       tick(fuel, level);
       h.assertTrue(
           lit(level, inside) && fuel(fuel, level, inside) == 20,

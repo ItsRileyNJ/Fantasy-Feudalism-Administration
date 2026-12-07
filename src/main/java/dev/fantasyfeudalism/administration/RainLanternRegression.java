@@ -30,6 +30,13 @@ final class RainLanternRegression {
     // Some lantern layouts count their own block in MOTION_BLOCKING. Force exposed
     // weather for this column to test the actual extinguishing branch, not merely
     // a fixture whose own heightmap makes isRainingAt false. No production policy changes.
+    // Hanging lanterns have a ceiling support. Lower that column first, then the
+    // lantern's own heightmap entry, to force real weather checks for either pose.
+    level
+        .getChunkAt(pos)
+        .getOrCreateHeightmapUnprimed(
+            net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING)
+        .update(pos.getX() & 15, pos.getY() + 1, pos.getZ() & 15, Blocks.AIR.defaultBlockState());
     level
         .getChunkAt(pos)
         .getOrCreateHeightmapUnprimed(
@@ -41,6 +48,12 @@ final class RainLanternRegression {
   }
 
   static void verify(GameTestHelper h, Administration app) throws Exception {
+    verifyPose(h, app, false);
+    verifyPose(h, app, true);
+  }
+
+  private static void verifyPose(GameTestHelper h, Administration app, boolean hanging)
+      throws Exception {
     if (!Blocks.LANTERN.defaultBlockState().hasProperty(BlockStateProperties.LIT)) {
       var level = h.getLevel();
       var pos = h.absolutePos(BlockPos.ZERO);
@@ -109,12 +122,25 @@ final class RainLanternRegression {
           level.setBlockAndUpdate(
               at, dy == -1 ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState());
         }
-        level.setBlockAndUpdate(
-            pos,
+        var light =
             (pos.equals(torch) ? Blocks.TORCH : Blocks.LANTERN)
                 .defaultBlockState()
-                .setValue(BlockStateProperties.LIT, true));
+                .setValue(BlockStateProperties.LIT, true);
+        if (!pos.equals(torch)) {
+          light = light.setValue(BlockStateProperties.HANGING, hanging);
+          if (hanging) level.setBlockAndUpdate(pos.above(), Blocks.STONE.defaultBlockState());
+        }
+        level.setBlockAndUpdate(pos, light);
       }
+      for (var pos : List.of(inside, childPos, outside)) {
+        var light = level.getBlockState(pos);
+        h.assertTrue(
+            light.getValue(BlockStateProperties.HANGING) == hanging && light.canSurvive(level, pos),
+            "Storm fixture has valid " + (hanging ? "hanging" : "standing") + " lantern support");
+      }
+      Administration.LOG.info(
+          "FFA lighting fixture: {} lantern scheduled weather", hanging ? "hanging" : "standing");
+
       level.setWeatherParameters(0, 600, true, false);
       level.setRainLevel(1);
       level.setThunderLevel(0);
