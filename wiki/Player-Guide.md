@@ -68,7 +68,7 @@ If the administrator enables `modules.privacy`, restart to enable:
 /ffa rtp
 ```
 
-`back` is available by default. It returns to your latest death location or the origin of your latest successful teleport, whichever event happened last. Respawning does not replace a death location. Native vanilla/FFA teleport entry points are tracked; a custom mod that moves players directly without those APIs needs an adapter. Failed/no-op teleports leave the location unchanged. Normal destination-safety checks, permissions, warmup and cooldown still apply. `rtp` remains disabled by default.
+`back` is available by default. It returns to your latest death location or the origin of your latest successful teleport, whichever event happened last. Respawning does not replace a death location. Native vanilla/FFA teleport entry points are tracked; a custom mod that moves players directly without those APIs needs an adapter. Failed/no-op teleports leave the location unchanged. From **FFA 0.13.2**, `/ffa back` accepts water, including swimming locations and water surfaces without a solid floor. Lava, magma, solid obstructions, dry unsupported locations and the other checked hazards are still rejected. Permissions, combat restrictions, warmup, cooldown and saved-chunk loading rules still apply, including rechecking the destination before arrival. Other travel commands keep their usual water safety rule. `rtp` remains disabled by default.
 
 `rtp` searches around your current location in a permitted dimension. It considers only already loaded terrain, rejects protected/settlement/hazardous destinations, and has a bounded number of attempts. Finding no destination is a safe refusal, not permission to generate unlimited wilderness chunks.
 

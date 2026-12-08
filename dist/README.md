@@ -1,4 +1,4 @@
-# Development build 0.13.1
+# Development build 0.13.2
 
 For the server only: Minecraft 1.21.1, NeoForge 21.1.262, Java 21.
 
@@ -53,3 +53,5 @@ Includes administrator `/ffa tphere PLAYER`; this can bring a combat-tagged play
 0.13.0: persistent parties, leader management, clickable single-use invitations, party chat via `/p`, automatic Mercenaries settlement chat via `/s`, and public chat via `/t`. The last-used channel is saved; admin party/settlement monitoring is separately opt-in. Membership is checked live, and missing membership never redirects private messages to public. Verification is focused on chat.
 
 0.13.1: accepts the inspected Mercenaries 1.20.12 settlement API while retaining verified 1.20.4/1.20.5/1.20.6 support. Region overlap checks, membership, stats names, restocking settings and automatic settlement chat remain active. Local verification is focused on settlement and chat integration.
+
+0.13.2: `/ffa back` accepts water at the saved destination, including swimming locations without a solid floor. The exception survives loading and warmup, applies only to that return, and retains lava, obstruction, region and other travel checks. Other travel commands retain their water safety rule.

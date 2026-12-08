@@ -220,6 +220,7 @@ public final class RegressionTests {
       ToolsRegression.verify(h, p, app);
       GroupChatRegression.verify(h, app);
       UsabilityRegression.verify(h, p, app);
+      BackWaterRegression.verify(h, app);
       ProjectileRegression.verify(h, p, app);
       app.combat.clear(p);
       ActionRegression.verify(h, p, app);

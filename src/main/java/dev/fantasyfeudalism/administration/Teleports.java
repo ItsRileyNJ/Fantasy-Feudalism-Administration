@@ -8,6 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.*;
 import net.minecraft.server.level.*;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.DimensionTransition;
@@ -25,7 +26,11 @@ public final class Teleports {
     }
   }
 
-  record Waiting(Point point, Point origin, long due) {}
+  record Waiting(Point point, Point origin, long due, boolean allowWater) {
+    Waiting(Point point, Point origin, long due) {
+      this(point, origin, due, false);
+    }
+  }
 
   record PortalTransit(String id, String warp, Point origin, Point point) {}
 
@@ -35,17 +40,29 @@ public final class Teleports {
       boolean instant,
       long expiry,
       java.util.concurrent.CompletableFuture<Optional<net.minecraft.nbt.CompoundTag>> future,
-      PortalTransit portal) {
+      PortalTransit portal,
+      boolean allowWater) {
+    Loading(
+        Point point,
+        Point origin,
+        boolean instant,
+        long expiry,
+        java.util.concurrent.CompletableFuture<Optional<net.minecraft.nbt.CompoundTag>> future,
+        PortalTransit portal) {
+      this(point, origin, instant, expiry, future, portal, false);
+    }
+
     Loading(
         Point point,
         Point origin,
         boolean instant,
         long expiry,
         java.util.concurrent.CompletableFuture<Optional<net.minecraft.nbt.CompoundTag>> future) {
-      this(point, origin, instant, expiry, future, null);
+      this(point, origin, instant, expiry, future, null, false);
     }
   }
 
+  private final Map<UUID, Point> waterReturns = new HashMap<>();
   private final Map<UUID, Point> staffMoves = new HashMap<>();
   final Map<UUID, Loading> loading = new HashMap<>();
   final Map<UUID, Request> requests = new HashMap<>();
@@ -87,6 +104,12 @@ public final class Teleports {
   }
 
   public String validate(ServerPlayer p, Point dest) {
+    Point scoped = waterReturns.get(p.getUUID());
+    return validate(
+        p, dest, scoped != null && dest != null && !BackHistory.different(scoped, dest));
+  }
+
+  private String validate(ServerPlayer p, Point dest, boolean allowWater) {
     if (dest == null) return "Destination is not configured.";
     boolean rulesMove = app.rules != null && app.rules.forcing(p);
     if (app.rules != null
@@ -131,14 +154,20 @@ public final class Teleports {
     if (level.getBlockCollisions(p, box).iterator().hasNext()) return "Destination is obstructed.";
     for (BlockPos b : BlockPos.betweenClosed(pos.below(), pos.above())) {
       var state = level.getBlockState(b);
-      if (!state.getFluidState().isEmpty()
+      if ((!state.getFluidState().isEmpty()
+              && !(allowWater && state.getFluidState().is(FluidTags.WATER)))
           || state.getBlock() instanceof BaseFireBlock
           || state.is(Blocks.MAGMA_BLOCK)
           || state.is(Blocks.CACTUS)
           || state.is(Blocks.POWDER_SNOW)
           || state.is(Blocks.SWEET_BERRY_BUSH)) return "Destination contains a hazard.";
     }
+    boolean waterSupport =
+        allowWater
+            && java.util.stream.Stream.of(pos.below(), pos, pos.above())
+                .anyMatch(b -> level.getFluidState(b).is(FluidTags.WATER));
     if (!(app.compat.admin(p) && p.getAbilities().mayfly)
+        && !waterSupport
         && level.getBlockState(pos.below()).getCollisionShape(level, pos.below()).isEmpty())
       return "Destination has no safe support.";
     if (!app.compat.admin(p)
@@ -189,6 +218,19 @@ public final class Teleports {
 
   private void teleport(ServerPlayer p, Point destination, boolean instant, PortalTransit portal)
       throws Exception {
+    teleport(p, destination, instant, portal, false);
+  }
+
+  public void back(ServerPlayer p) throws Exception {
+    Point destination = app.storage.player(p.getUUID()).back;
+    if (destination == null)
+      throw new IllegalArgumentException("No previous death or teleport location.");
+    teleport(p, destination, false, null, true);
+  }
+
+  private void teleport(
+      ServerPlayer p, Point destination, boolean instant, PortalTransit portal, boolean allowWater)
+      throws Exception {
     app.combat.requireTravel(p);
     if (portal != null) validatePortal(p, portal);
     if (waiting.containsKey(p.getUUID()) || loading.containsKey(p.getUUID()))
@@ -201,7 +243,7 @@ public final class Teleports {
         && !(app.moderation != null && app.moderation.forcing(p))
         && cooldowns.getOrDefault(p.getUUID(), 0L) > now())
       throw new IllegalArgumentException("Teleport cooldown is active.");
-    String error = validate(p, destination);
+    String error = validate(p, destination, allowWater);
     if (error != null && error.startsWith("Destination chunk is unloaded")) {
       if (loading.size() >= app.settings.queuedLoads)
         throw new IllegalArgumentException("Destination loading is busy; try again shortly.");
@@ -218,18 +260,20 @@ public final class Teleports {
               instant,
               now() + app.settings.loadTimeout * 1000L,
               future,
-              portal));
+              portal,
+              allowWater));
       tell(p, "Loading saved destination...");
       return;
     }
     if (error != null) throw new IllegalArgumentException(error);
     if (!instant && !app.compat.admin(p) && app.settings.warmup > 0) {
       waiting.put(
-          p.getUUID(), new Waiting(destination, point(p), now() + app.settings.warmup * 1000L));
+          p.getUUID(),
+          new Waiting(destination, point(p), now() + app.settings.warmup * 1000L, allowWater));
       tell(p, "Teleporting in " + app.settings.warmup + " seconds.");
       return;
     }
-    execute(p, destination, portal);
+    execute(p, destination, portal, allowWater);
   }
 
   private void execute(ServerPlayer p, Point dest) throws Exception {
@@ -237,12 +281,25 @@ public final class Teleports {
   }
 
   private void execute(ServerPlayer p, Point dest, PortalTransit portal) throws Exception {
+    execute(p, dest, portal, false);
+  }
+
+  private void execute(ServerPlayer p, Point dest, PortalTransit portal, boolean allowWater)
+      throws Exception {
     app.combat.requireTravel(p);
     if (portal != null) validatePortal(p, portal);
-    String error = validate(p, dest);
+    String error = validate(p, dest, allowWater);
     if (error != null) throw new IllegalArgumentException(error);
     p.closeContainer();
-    p.teleportTo(level(dest), dest.x, dest.y, dest.z, dest.yaw, dest.pitch);
+    Point previous = allowWater ? waterReturns.put(p.getUUID(), dest) : null;
+    try {
+      p.teleportTo(level(dest), dest.x, dest.y, dest.z, dest.yaw, dest.pitch);
+    } finally {
+      if (allowWater) {
+        if (previous == null) waterReturns.remove(p.getUUID());
+        else waterReturns.put(p.getUUID(), previous);
+      }
+    }
     // External protection mods may veto transit. Do not record successful arrival in that case.
     if (!point(p).dimension.equals(dest.dimension)
         || p.position().distanceToSqr(new Vec3(dest.x, dest.y, dest.z)) > 0.01)
@@ -497,7 +554,7 @@ public final class Teleports {
         if (target == null)
           throw new IllegalArgumentException("Destination dimension no longer exists.");
         target.getChunk(BlockPos.containing(task.point.x, task.point.y, task.point.z));
-        teleport(player, task.point, task.instant, task.portal);
+        teleport(player, task.point, task.instant, task.portal, task.allowWater);
       } catch (Exception ex) {
         tell(player, ex.getMessage());
       }
@@ -521,7 +578,7 @@ public final class Teleports {
       if (time >= w.due) {
         waiting.remove(entry.getKey());
         try {
-          execute(p, w.point);
+          execute(p, w.point, null, w.allowWater);
         } catch (Exception ex) {
           tell(p, ex.getMessage());
         }
