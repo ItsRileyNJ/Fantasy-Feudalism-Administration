@@ -1,6 +1,6 @@
-# Development build 0.13.2
+# Development build 0.13.3
 
-For the server only: Minecraft 1.21.1, NeoForge 21.1.262, Java 21.
+For the server only: Minecraft 1.21.1, NeoForge 21.1.268 or a supported later 21.1 patch, Java 21.
 
 Download the JAR using GitHub's Download raw file button, and place it in the server mods directory. See the root README for setup and docs/VALIDATION.md for the staging acceptance checklist. This is a development build.
 
@@ -55,3 +55,5 @@ Includes administrator `/ffa tphere PLAYER`; this can bring a combat-tagged play
 0.13.1: accepts the inspected Mercenaries 1.20.12 settlement API while retaining verified 1.20.4/1.20.5/1.20.6 support. Region overlap checks, membership, stats names, restocking settings and automatic settlement chat remain active. Local verification is focused on settlement and chat integration.
 
 0.13.2: `/ffa back` accepts water at the saved destination, including swimming locations without a solid floor. The exception survives loading and warmup, applies only to that return, and retains lava, obstruction, region and other travel checks. Other travel commands retain their water safety rule.
+
+0.13.3: targets NeoForge 21.1.268 and requires at least that server version. Minecraft 1.21.1 and Java 21 are unchanged. Update the server loader before installing this FFA JAR; existing world/FFA settings need no manual conversion.
