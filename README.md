@@ -4,11 +4,11 @@ A server-side NeoForge 21.1.262 mod for Minecraft 1.21.1 and Java 21. Players do
 
 **[Open the complete mod wiki](wiki/Home.md)** — installation, every command, configuration, regions, portals, shops, built-in ranks, chat styling, compatibility, recovery and IntelliJ guides.
 
-**Development release 0.13.1.** Read [validation and limits](docs/VALIDATION.md) before deployment. Use a copy of your server world for the first installation.
+**Development release 0.13.2.** Read [validation and limits](docs/VALIDATION.md) before deployment. Use a copy of your server world for the first installation.
 
 ## Installation
 
-1. Put the built `fantasy-feudalism-administration-0.13.1.jar` in the **server's** `mods` directory.
+1. Put the built `fantasy-feudalism-administration-0.13.2.jar` in the **server's** `mods` directory.
 2. Start the server. General settings are created in `config/ffa/server.toml`. World data is stored in `<world>/ffa/`.
 3. As an operator, stand at one corner of spawn and run `/ffa pos1`. Stand at the opposite corner and run `/ffa pos2`. Run `/ffa spawn create`.
 4. Stand at a safe arrival location with solid ground and run `/ffa spawn setpoint`.
@@ -92,3 +92,5 @@ Version 0.12.3 verifies Mercenaries 1.20.6 and fixes the adapter version rejecti
 Version 0.13.0 adds [persistent parties and settlement chat](wiki/Parties-and-Settlement-Chat.md), recipient-bound Accept/Decline invitations, remembered `/p` party / `/s` settlement / `/t` public channels, and separate opt-in administrator monitors. Settlement chat automatically follows the single settlement recorded by Mercenaries.
 
 Version 0.13.1 supports the inspected Mercenaries 1.20.12 settlement API, preserving overlap protection, settlement membership/stats, restocking configuration and automatic settlement chat. See [compatibility](wiki/Mod-Compatibility.md).
+
+Version 0.13.2 lets `/ffa back` return to water, including swimming and water-surface locations, while retaining other hazards and travel restrictions. Homes, warps and other travel keep their existing safety rules. See the [player guide](wiki/Player-Guide.md).

@@ -71,6 +71,7 @@ public final class Administration {
             case "lighting" -> e.register(LightBurnoutRegression.class);
             case "mercenaries" -> e.register(MercenariesRegression.class);
             case "groupchat" -> e.register(GroupChatRegression.class);
+            case "backwater" -> e.register(BackWaterRegression.class);
             default -> throw new IllegalArgumentException("Unknown FFA test focus");
           }
         });

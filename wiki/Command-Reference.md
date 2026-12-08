@@ -2,7 +2,7 @@
 
 [Wiki home](Home.md) · [First setup](Getting-Started.md)
 
-This reference covers **0.13.1**. Commands are lowercase and accept Tab completion. Administration uses `/ffa`; chat also has `/p`, `/s` and `/t` aliases. `<value>` means replace the placeholder; `[value]` means optional. Do not type the brackets. Most player arguments use online player names. Rank/chat management also accepts full lowercase offline UUIDs. Arbitrary selectors are not supported.
+This reference covers **0.13.2**. Commands are lowercase and accept Tab completion. Administration uses `/ffa`; chat also has `/p`, `/s` and `/t` aliases. `<value>` means replace the placeholder; `[value]` means optional. Do not type the brackets. Most player arguments use online player names. Rank/chat management also accepts full lowercase offline UUIDs. Arbitrary selectors are not supported.
 
 Examples containing a message or a team center must quote strings with spaces. Administrative changes must validate and persist before they report success; responses are private to the initiating source.
 
@@ -91,7 +91,7 @@ Native home/request modules must be enabled and FTB Essentials absent. Clickable
 /ffa tpignore <player>
 ```
 
-`back` is available by default and returns to the latest death or successful teleport origin. The other utilities are disabled by default through their corresponding modules. Privacy commands require the native request-privacy mode, not an unverified FTB Essentials bridge.
+`back` is available by default and returns to the latest death or successful teleport origin. From 0.13.2, water is allowed for this return, including swimming/water-surface destinations without a solid floor; other hazards, obstructions and travel restrictions still apply. This exception does not change other teleport commands. The other utilities are disabled by default through their corresponding modules. Privacy commands require the native request-privacy mode, not an unverified FTB Essentials bridge.
 
 ## Economy and shops
 

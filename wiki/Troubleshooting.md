@@ -36,7 +36,7 @@ A hidden command can be a permission/module restriction, not a missing installat
 | --- | --- |
 | Destination is not configured | Set `/ffa spawn setpoint`, create the warp, or choose a saved home |
 | Destination is obstructed | Clear room for the player's body; do not force arrivals inside walls |
-| No safe support / hazard | Use a dry full-block floor, clear fire/lava/cactus/magma/powder snow and other checked hazards; partial floors can fail conservative checks |
+| No safe support / hazard | Use a dry full-block floor for ordinary travel; clear fire/lava/cactus/magma/powder snow and other checked hazards. From FFA 0.13.2, `/ffa back` also accepts water/swimming destinations without a solid floor |
 | Dimension unavailable | Enable/register the intended dimension and repair outdated points |
 | Destination chunk is unloaded; have an administrator load it | Update the server to FFA 0.11.1+ for automatic loading/generation during admin travel; confirm the traveler has administrator authority |
 | Loading saved destination | Stand still; movement can cancel the queued load |

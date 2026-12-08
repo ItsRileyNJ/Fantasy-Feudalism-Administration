@@ -318,7 +318,7 @@ public final class Commands {
           requirePlayer(p);
           if (app.storage.player(p.getUUID()).back == null)
             throw new IllegalArgumentException("No previous death or teleport location.");
-          app.teleports.teleport(p, app.storage.player(p.getUUID()).back, false);
+          app.teleports.back(p);
         }
         case "rtp" -> {
           requirePlayer(p);
