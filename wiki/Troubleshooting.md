@@ -109,6 +109,12 @@ A value around `1000` (for example, `1063` shortly after `/time set day`) is day
 For an affected shader user, temporarily disable the shader pack, then run `/time set day` again while shaders remain disabled. In the reported Mellow Shaders case, disabling shaders alone retained the night view; setting day again refreshed it. Re-enable the pack afterward. If night returns, check the shader pack/loader versions and any time or sky overrides. This workaround does not require replacing world chunks, recreating spawn, or changing its dimension definition.
 
 
+## Startup fails after updating Mercenaries to 1.20.15
+
+`Unverified Mercenaries version: 1.20.15` means an older FFA rejected the newer mod. Install **FFA 0.13.4 or later** on **NeoForge 21.1.268 or a supported later 21.1 patch**, removing the old FFA JAR while the server is stopped, then restart. Mercenaries 1.20.15 itself also declares 268 as its minimum.
+
+The supplied settlement and chat APIs were verified without disabling town-overlap checks. Keep existing towns, region flags and membership data; no manual conversion or global settlement override is required merely to update.
+
 ## Startup fails after updating Mercenaries to 1.20.12
 
 `Unverified Mercenaries version: 1.20.12` followed by `FFA startup refused: ... settlement adapter is unavailable` means an older FFA rejected the newer mod version. Install **FFA 0.13.1 or later**, remove the old FFA JAR and restart. Keep the supplied Mercenaries 1.20.12 JAR, existing towns and region settings.

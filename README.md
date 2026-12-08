@@ -4,11 +4,11 @@ A server-side NeoForge 21.1.268 mod for Minecraft 1.21.1 and Java 21. Players do
 
 **[Open the complete mod wiki](wiki/Home.md)** — installation, every command, configuration, regions, portals, shops, built-in ranks, chat styling, compatibility, recovery and IntelliJ guides.
 
-**Development release 0.13.3.** Read [validation and limits](docs/VALIDATION.md) before deployment. Use a copy of your server world for the first installation.
+**Development release 0.13.4.** Read [validation and limits](docs/VALIDATION.md) before deployment. Use a copy of your server world for the first installation.
 
 ## Installation
 
-1. Put the built `fantasy-feudalism-administration-0.13.3.jar` in the **server's** `mods` directory.
+1. Put the built `fantasy-feudalism-administration-0.13.4.jar` in the **server's** `mods` directory.
 2. Start the server. General settings are created in `config/ffa/server.toml`. World data is stored in `<world>/ffa/`.
 3. As an operator, stand at one corner of spawn and run `/ffa pos1`. Stand at the opposite corner and run `/ffa pos2`. Run `/ffa spawn create`.
 4. Stand at a safe arrival location with solid ground and run `/ffa spawn setpoint`.
@@ -96,3 +96,5 @@ Version 0.13.1 supports the inspected Mercenaries 1.20.12 settlement API, preser
 Version 0.13.2 lets `/ffa back` return to water, including swimming and water-surface locations, while retaining other hazards and travel restrictions. Homes, warps and other travel keep their existing safety rules. See the [player guide](wiki/Player-Guide.md).
 
 Version 0.13.3 updates the build and minimum server dependency to **NeoForge 21.1.268**, matching the supplied installer. Minecraft stays **1.21.1** and Java stays **21**. See [server update instructions](wiki/Getting-Started.md#update-to-neoforge-211268).
+
+Version 0.13.4 supports the inspected Mercenaries **1.20.15** settlement API on NeoForge **21.1.268**. Settlement protection, restocking settings, membership/stats and automatic settlement chat are preserved. See [mod compatibility](wiki/Mod-Compatibility.md).
