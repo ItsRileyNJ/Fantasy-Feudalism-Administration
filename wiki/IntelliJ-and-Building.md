@@ -22,7 +22,7 @@ Set the **Project SDK to Java 21**. Under **Settings → Build, Execution, Deplo
 4. Find the result in:
 
    ```text
-   build/libs/fantasy-feudalism-administration-0.13.3.jar
+   build/libs/fantasy-feudalism-administration-0.13.4.jar
    ```
 
 5. Stop your separate server, replace its previous FFA JAR, and restart. Rebuilding alone does not update an already running server.
@@ -79,6 +79,6 @@ To run the native mannequin tracking checks without the other FFA gameplay fixtu
 
 On Windows, use `gradlew.bat` instead. This selects the mannequin target/rotation/settings fixture; it does not select the full core regression fixture. A normal `runGameTestServer` still runs the existing full fixture. Neither development fixture is registered during a normal server launch.
 
-FFA 0.13.3 targets **NeoForge 21.1.268**. After pulling the update, use IntelliJ’s **Reload All Gradle Projects** so Gradle downloads and applies the updated SDK. Keep the project and Gradle JVM on **Java 21**.
+FFA 0.13.4 targets **NeoForge 21.1.268**. After pulling the update, use IntelliJ’s **Reload All Gradle Projects** so Gradle downloads and applies the updated SDK. Keep the project and Gradle JVM on **Java 21**.
 
 Building the NeoForge SDK requires a **complete JDK 21**, including compiler symbol data. If SDK preparation says `release version 21 not supported`, check that both the project SDK and Gradle JVM point to a full JDK 21 installation, then reload Gradle. A runtime-only Java installation is insufficient for building.
