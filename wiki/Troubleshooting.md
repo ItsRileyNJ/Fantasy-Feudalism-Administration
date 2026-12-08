@@ -4,7 +4,7 @@
 
 ## `/ffa` is unknown
 
-Check the **server's** log/mod list for Fantasy Feudalism: Administration, Minecraft 1.21.1 and NeoForge 21.1.262. Installing the JAR only on the client does not add server commands. Keep one FFA version in the server's mods directory and restart after replacing it.
+Check the **server's** log/mod list for Fantasy Feudalism: Administration, Minecraft 1.21.1 and NeoForge 21.1.268 (or a supported later 21.1 patch). Installing the JAR only on the client does not add server commands. Keep one FFA version in the server's mods directory and restart after replacing it.
 
 If building in IntelliJ, building a JAR does not automatically copy it to a separate external server's mods folder. A generated development-server run can load project classes directly; these are different launch paths.
 
@@ -138,3 +138,5 @@ Update the **server** to FFA **0.12.2 or later**, remove the old FFA JAR and res
 Replace `Spawn` with the actual region name. Check the child region where the lantern stands: an explicit `lantern_burnout = true` allows ordinary burnout/weather there. Set it to `false` or `inherit` as appropriate. In the enabled spawn dimension outside named regions, `[defaults].lantern_burnout` must be false. Reload general settings with `/ffa reload`.
 
 Already extinguished lanterns need relighting once; protection does not automatically relight a lantern or refill fuel. Deliberate administrator switches remain available. Keep `lantern_burnout` separate from the snow/ice `weather` flag. See [the full lantern guide](Flags-and-Interactions.md#keep-spawn-lanterns-lit) for supported versions and scope.
+
+From FFA **0.13.3**, a missing/old NeoForge dependency error means the server needs **21.1.268 or later in the supported 21.1 range**. Use your host’s NeoForge version selector or the supplied 21.1.268 installer; see [the upgrade steps](Getting-Started.md#update-to-neoforge-211268).

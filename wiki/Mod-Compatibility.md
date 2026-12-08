@@ -4,7 +4,7 @@
 
 ## Fantasy Feudalism: Mercenaries
 
-The supplied Mercenaries **1.20.4, 1.20.5, 1.20.6 and 1.20.12** versions target **Minecraft 1.21.1 / NeoForge 21.1.262 or a supported later 21.1 patch**. FFA **0.13.1** supports all four inspected settlement APIs. Mercenaries **1.20.12** requires FFA **0.13.1 or later**; Mercenaries **1.20.6** requires FFA **0.12.3 or later**. Earlier FFA versions reject newer unverified APIs. These are Mercenaries version numbers, not Minecraft versions.
+The supplied Mercenaries **1.20.4, 1.20.5, 1.20.6 and 1.20.12** versions target **Minecraft 1.21.1 / NeoForge 21.1.262 or a supported later 21.1 patch**. FFA **0.13.1** supports all four inspected settlement APIs. Mercenaries **1.20.12** requires FFA **0.13.1 or later**; Mercenaries **1.20.6** requires FFA **0.12.3 or later**. Earlier FFA versions reject newer unverified APIs. These are Mercenaries version numbers, not Minecraft versions. FFA **0.13.3** itself now requires NeoForge **21.1.268** or a supported later 21.1 patch, which fits those Mercenaries dependency ranges.
 
 Mercenaries retains its town system, commands, bell groups, owners, members, enemies and item-based payments. FFA reads its settlement data for overlap and membership checks; it does not replace the system or automatically convert its payment items to Denar.
 
